@@ -1,5 +1,5 @@
 ---
-title: Khmermood
+title: Khmer Comment Emotion
 emoji: 🐢
 colorFrom: pink
 colorTo: green
@@ -14,7 +14,7 @@ models:
   - sothearah/khmer-comment-emotion
 ---
 
-# KhmerMood (preview)
+# Khmer Comment Emotion (preview)
 
 Paste Khmer, English or mixed Khmer–English text. You get back:
 

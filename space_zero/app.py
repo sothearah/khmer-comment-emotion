@@ -1,4 +1,4 @@
-"""KhmerMood Insights - customer feedback dashboard for Khmer, English and mixed comments.
+"""Khmer Comment Emotion - customer feedback dashboard for Khmer, English and mixed comments.
 
 Model: sothearah/khmer-comment-emotion (XLM-R + LoRA, sentiment + emotion heads; loaded
 as a ready-made package, outputs identical to the trained model). On a ZeroGPU
@@ -43,7 +43,7 @@ YT_READY = bool(os.environ.get("YOUTUBE_API_KEY"))
 
 
 def package_dir() -> Path:
-    local = os.environ.get("KHMERMOOD_PACKAGE")
+    local = os.environ.get("KHMER_COMMENT_EMOTION_PACKAGE")
     if local:
         return Path(local)
     from huggingface_hub import snapshot_download
@@ -226,13 +226,13 @@ def analyze_one(text: str):
 # ---------------------------------------------------------------- page parts
 SAMPLE = (HERE / "sample_comments.txt").read_text(encoding="utf-8")
 
-NAV = """<nav class="km-nav"><a class="km-brand" href="#top"><span class="km-logo">ក</span>KhmerMood <span class="km-brand-sub">Insights</span></a>
+NAV = """<nav class="km-nav"><a class="km-brand" href="#top"><span class="km-logo">ក</span>Khmer Comment <span class="km-brand-sub">Emotion</span></a>
 <div class="km-links"><a href="#analyse">Analyse</a><a href="#method">How it works</a><a href="#evaluation">Accuracy</a></div></nav>"""
 
 HERO = """<div class="km-hero" id="top">
   <div class="km-eyebrow">Customer feedback · Khmer · English</div>
   <h1>Turn customer comments into clear decisions.</h1>
-  <p class="km-lead">Paste a YouTube link, a list of comments or a CSV/Excel export. KhmerMood reads every comment in
+  <p class="km-lead">Paste a YouTube link, a list of comments or a CSV/Excel export. It reads every comment in
     Khmer, English or both, then shows <b>how people feel</b>, <b>what they talk about</b> and <b>what to fix first</b>.</p>
   <p class="km-khmer">យល់ដឹងពីអារម្មណ៍អតិថិជន តាមរយៈមតិយោបល់របស់ពួកគេ</p>
   <div class="km-stats">
@@ -259,7 +259,7 @@ EVALUATION = """<section class="km-section" id="evaluation"><div class="km-secti
 <p class="km-fine"><b>Not yet measured:</b> Khmer and mixed-language accuracy; <code>stress</code> has no training examples yet.
 Sentiment scores are against weak labels derived from GoEmotions emotions. Details on the
 <a href="https://huggingface.co/sothearah/khmer-comment-emotion" target="_blank">model card</a>.</p></section>
-<footer class="km-footer">KhmerMood Insights · by sothearah · <a href="https://huggingface.co/sothearah/khmer-comment-emotion" target="_blank">model</a></footer>"""
+<footer class="km-footer">Khmer Comment Emotion · by sothearah · <a href="https://huggingface.co/sothearah/khmer-comment-emotion" target="_blank">model</a></footer>"""
 
 CSS = (HERE / "style.css").read_text(encoding="utf-8")
 THEME = gr.themes.Base(primary_hue=gr.themes.colors.emerald, neutral_hue=gr.themes.colors.zinc,
@@ -267,7 +267,7 @@ THEME = gr.themes.Base(primary_hue=gr.themes.colors.emerald, neutral_hue=gr.them
 DARK_BY_DEFAULT = "() => { if (!document.body.classList.contains('dark')) document.body.classList.add('dark'); }"
 TOGGLE_JS = "() => { document.body.classList.toggle('dark'); }"
 
-with gr.Blocks(title="KhmerMood Insights · customer feedback in Khmer & English", fill_width=True) as demo:
+with gr.Blocks(title="Khmer Comment Emotion · customer feedback in Khmer & English", fill_width=True) as demo:
     with gr.Row(elem_classes="km-navrow"):
         gr.HTML(NAV)
         theme_btn = gr.Button("Light / Dark", elem_classes="km-theme-btn", scale=0, size="sm")

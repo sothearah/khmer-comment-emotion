@@ -1,4 +1,4 @@
-"""Store your YouTube Data API key as a secret on the KhmerMood Space.
+"""Store your YouTube Data API key as a secret on the Khmer Comment Emotion Space.
 
 Run in YOUR terminal (the key is typed hidden and never printed or saved to disk):
   .venv\\Scripts\\python.exe scripts\\set_youtube_key.py

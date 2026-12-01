@@ -1,6 +1,6 @@
-# KhmerMood: project guide from scratch
+# Khmer Comment Emotion: project guide from scratch
 
-KhmerMood is a sentiment and emotion analyser for Khmer, English and mixed Khmer–English text. It is built into a customer-feedback dashboard called **KhmerMood Insights**. This guide explains the whole project in the order it was built: what each part does, which technology it uses, why each decision was made, and what was measured. Every number here comes from a real run on the hardware described in Section 2.
+Khmer Comment Emotion is a sentiment and emotion analyser for Khmer, English and mixed Khmer–English text. It is built into a customer-feedback dashboard called **Khmer Comment Emotion**. This guide explains the whole project in the order it was built: what each part does, which technology it uses, why each decision was made, and what was measured. Every number here comes from a real run on the hardware described in Section 2.
 
 | | Link |
 |---|---|
@@ -12,7 +12,7 @@ KhmerMood is a sentiment and emotion analyser for Khmer, English and mixed Khmer
 
 ## 1. What the project does
 
-You give KhmerMood text. For every comment it returns:
+You give Khmer Comment Emotion text. For every comment it returns:
 
 | Output | Values |
 |---|---|
@@ -20,7 +20,7 @@ You give KhmerMood text. For every comment it returns:
 | Emotion | joy / sadness / anger / fear / surprise / stress / neutral, with a probability for each |
 | Language | Khmer / English / mixed (detected from the script) |
 
-**KhmerMood Insights** goes one step further: it turns hundreds of comments into a one-page report.
+**Khmer Comment Emotion** goes one step further: it turns hundreds of comments into a one-page report.
 
 - **Inputs:** a YouTube link, pasted comments, a CSV/Excel export, or a single comment.
 - **Report contents:**
@@ -71,7 +71,7 @@ The exact versions are pinned in [`requirements.txt`](../requirements.txt) and [
 ## 4. Architecture
 
 ```text
-                         ┌──────────────────────── KhmerMood Insights (Gradio app) ───────────────────────┐
+                         ┌──────────────────────── Khmer Comment Emotion (Gradio app) ──────────────────────┐
  YouTube link ──► YouTube Data API ─┐                                                                       │
  Pasted lines ──────────────────────┼─► normalise text ─► detect language ─► CLASSIFY ─► INSIGHTS ─► report │
  CSV / Excel  ──► find text column ─┘                                            │            │            │
@@ -255,7 +255,7 @@ The target was a running app under 1 GB, **without changing a single prediction*
 
 ---
 
-## 9. KhmerMood Insights: the dashboard logic
+## 9. Khmer Comment Emotion: the dashboard logic
 
 **Code:** [`space_zero/app.py`](../space_zero/app.py), [`insights.py`](../space_zero/insights.py), [`sources.py`](../space_zero/sources.py), [`style.css`](../space_zero/style.css)
 
@@ -335,7 +335,7 @@ KhmerSense/
 │   └── outputs/            checkpoints and caches (git-ignored)
 ├── models/                 exported packages (git-ignored)
 ├── scripts/                smoke test, compact package, RAM and accuracy tools, Space and YouTube helpers
-├── space_zero/             the live KhmerMood Insights app (Gradio + ZeroGPU)
+├── space_zero/             the live Khmer Comment Emotion app (Gradio + ZeroGPU)
 ├── hf_model/               contents of the Hugging Face model repo
 ├── evaluation/             baseline, LoRA, test and RAM reports (JSON / CSV / Markdown)
 └── docs/                   this guide, architecture, dataset docs, labelling guide

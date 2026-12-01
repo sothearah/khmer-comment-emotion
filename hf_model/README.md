@@ -18,9 +18,9 @@ tags:
   - multi-task
 ---
 
-# KhmerMood v0.1: Khmer–English sentiment & emotion (English-trained preview)
+# Khmer Comment Emotion v0.1: Khmer–English sentiment & emotion (English-trained preview)
 
-KhmerMood is a multi-task classifier for Khmer, English and mixed Khmer–English text. One shared XLM-RoBERTa encoder, adapted with LoRA, feeds two independent heads:
+Khmer Comment Emotion is a multi-task classifier for Khmer, English and mixed Khmer–English text. One shared XLM-RoBERTa encoder, adapted with LoRA, feeds two independent heads:
 
 - **Sentiment:** positive / neutral / negative
 - **Emotion:** joy / sadness / anger / fear / surprise / stress / neutral

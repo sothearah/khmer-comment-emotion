@@ -1,4 +1,4 @@
-"""Comment sources for KhmerMood Insights: pasted text, CSV/Excel files, YouTube links.
+"""Comment sources for Khmer Comment Emotion: pasted text, CSV/Excel files, YouTube links.
 
 YouTube uses the official YouTube Data API v3 (commentThreads.list, 1 quota unit
 per page of up to 100 comments). It needs an API key in the environment variable

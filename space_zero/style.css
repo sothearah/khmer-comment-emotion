@@ -1,4 +1,4 @@
-/* KhmerMood - custom page styling on top of Gradio 6 */
+/* Khmer Comment Emotion - custom page styling on top of Gradio 6 */
 :root {
   --km-bg: #f7f7f5; --km-surface: #ffffff; --km-border: #e4e4df; --km-text: #17181a;
   --km-muted: #6b6f76; --km-accent: #10a37f; --km-accent-soft: rgba(16, 163, 127, .12); --km-track: #ececea;
@@ -107,7 +107,7 @@ footer { display: none !important; }
 }
 @media (max-width: 560px) { .km-cards, .km-metrics { grid-template-columns: 1fr; } .km-card { border-right: none; } }
 
-/* ---------------- KhmerMood Insights dashboard ---------------- */
+/* ---------------- Khmer Comment Emotion dashboard ---------------- */
 .km-brand-sub { font-weight: 500; color: var(--km-muted); margin-left: -4px; }
 #report { margin-top: 40px; }
 .km-dash { border: 1px solid var(--km-border); border-radius: 16px; background: var(--km-surface); padding: 26px; }

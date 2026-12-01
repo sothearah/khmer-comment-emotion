@@ -1,4 +1,4 @@
-"""KhmerMood - Khmer-English sentiment & emotion demo (Gradio).
+"""Khmer Comment Emotion - Khmer-English sentiment & emotion demo (Gradio).
 
 Startup builds the inference model exactly like training/src/export_model.py:
   base XLM-R (pinned revision) + LoRA adapter -> merge -> vocabulary trim
@@ -146,8 +146,8 @@ DISCLAIMER = (
     "Sentiment labels in training were derived from emotion labels (weak labels)."
 )
 
-with gr.Blocks(title="KhmerMood: Khmer–English sentiment & emotion (preview)") as demo:
-    gr.Markdown("# KhmerMood\n### Sentiment & emotion for Khmer, English and mixed text: *English-trained preview*")
+with gr.Blocks(title="Khmer Comment Emotion: Khmer–English sentiment & emotion (preview)") as demo:
+    gr.Markdown("# Khmer Comment Emotion\n### Sentiment & emotion for Khmer, English and mixed text: *English-trained preview*")
     gr.Markdown(DISCLAIMER)
     with gr.Tab("Analyse text"):
         inp = gr.Textbox(label="Text", lines=4, placeholder="Paste a comment in Khmer, English or both…")
