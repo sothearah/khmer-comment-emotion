@@ -1,0 +1,468 @@
+{
+  "model_id": "FacebookAI/xlm-roberta-base",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "cuda_available": false,
+    "xpu_available": false,
+    "mkldnn_available": true,
+    "mkl_available": true,
+    "torch_num_threads_default": 14,
+    "cpu_physical_cores": 14,
+    "cpu_logical_cores": 20,
+    "ram_total_gb": 15.63,
+    "on_ac_power": true
+  },
+  "memory_baseline": {
+    "rss_mb": 320.6,
+    "peak_wset_mb": 321.5,
+    "system_available_mb": 5034.8
+  },
+  "tokenizer": {
+    "class": "XLMRobertaTokenizer",
+    "is_fast": true,
+    "vocab_size": 250002,
+    "unk_token": "<unk>",
+    "unk_token_id": 3,
+    "model_max_length": 512,
+    "load_seconds": 2.33
+  },
+  "memory_after_tokenizer": {
+    "rss_mb": 643.4,
+    "peak_wset_mb": 714.7,
+    "system_available_mb": 4719.5
+  },
+  "tokenization": [
+    {
+      "language": "khmer",
+      "text": "ខ្ញុំសប្បាយចិត្តណាស់",
+      "n_chars": 20,
+      "n_tokens_with_specials": 6,
+      "n_unk": 0,
+      "roundtrip_exact": true,
+      "roundtrip_nfkc": true,
+      "decoded": "ខ្ញុំសប្បាយចិត្តណាស់",
+      "pieces": [
+        "<s>",
+        "▁ខ្ញុំ",
+        "សប្បាយ",
+        "ចិត្ត",
+        "ណាស់",
+        "</s>"
+      ]
+    },
+    {
+      "language": "khmer",
+      "text": "ថ្ងៃនេះធម្មតា",
+      "n_chars": 13,
+      "n_tokens_with_specials": 5,
+      "n_unk": 0,
+      "roundtrip_exact": true,
+      "roundtrip_nfkc": true,
+      "decoded": "ថ្ងៃនេះធម្មតា",
+      "pieces": [
+        "<s>",
+        "▁",
+        "ថ្ងៃនេះ",
+        "ធម្មតា",
+        "</s>"
+      ]
+    },
+    {
+      "language": "khmer",
+      "text": "ខ្ញុំបារម្ភអំពីការប្រឡងថ្ងៃស្អែក។",
+      "n_chars": 33,
+      "n_tokens_with_specials": 12,
+      "n_unk": 0,
+      "roundtrip_exact": true,
+      "roundtrip_nfkc": true,
+      "decoded": "ខ្ញុំបារម្ភអំពីការប្រឡងថ្ងៃស្អែក។",
+      "pieces": [
+        "<s>",
+        "▁ខ្ញុំ",
+        "បារម្ភ",
+        "អំពី",
+        "ការ",
+        "ប្រឡង",
+        "ថ្ងៃ",
+        "ស្",
+        "អ",
+        "ែក",
+        "។",
+        "</s>"
+      ]
+    },
+    {
+      "language": "khmer",
+      "text": "សេវាកម្មនៅហាងនេះយឺតពេក ខ្ញុំខឹងណាស់!",
+      "n_chars": 36,
+      "n_tokens_with_specials": 16,
+      "n_unk": 0,
+      "roundtrip_exact": true,
+      "roundtrip_nfkc": true,
+      "decoded": "សេវាកម្មនៅហាងនេះយឺតពេក ខ្ញុំខឹងណាស់!",
+      "pieces": [
+        "<s>",
+        "▁",
+        "សេវាកម្ម",
+        "នៅ",
+        "ហាង",
+        "នេះ",
+        "យ",
+        "ឺ",
+        "ត",
+        "ពេក",
+        "▁ខ្ញុំ",
+        "ខ",
+        "ឹង",
+        "ណាស់",
+        "!",
+        "</s>"
+      ]
+    },
+    {
+      "language": "english",
+      "text": "I am very disappointed",
+      "n_chars": 22,
+      "n_tokens_with_specials": 6,
+      "n_unk": 0,
+      "roundtrip_exact": true,
+      "roundtrip_nfkc": true,
+      "decoded": "I am very disappointed",
+      "pieces": [
+        "<s>",
+        "▁I",
+        "▁am",
+        "▁very",
+        "▁disappointed",
+        "</s>"
+      ]
+    },
+    {
+      "language": "english",
+      "text": "I am worried about tomorrow",
+      "n_chars": 27,
+      "n_tokens_with_specials": 7,
+      "n_unk": 0,
+      "roundtrip_exact": true,
+      "roundtrip_nfkc": true,
+      "decoded": "I am worried about tomorrow",
+      "pieces": [
+        "<s>",
+        "▁I",
+        "▁am",
+        "▁worried",
+        "▁about",
+        "▁tomorrow",
+        "</s>"
+      ]
+    },
+    {
+      "language": "english",
+      "text": "What a surprise, I didn't expect that at all!",
+      "n_chars": 45,
+      "n_tokens_with_specials": 15,
+      "n_unk": 0,
+      "roundtrip_exact": true,
+      "roundtrip_nfkc": true,
+      "decoded": "What a surprise, I didn't expect that at all!",
+      "pieces": [
+        "<s>",
+        "▁What",
+        "▁a",
+        "▁surprise",
+        ",",
+        "▁I",
+        "▁didn",
+        "'",
+        "t",
+        "▁expect",
+        "▁that",
+        "▁at",
+        "▁all",
+        "!",
+        "</s>"
+      ]
+    },
+    {
+      "language": "mixed",
+      "text": "ថ្ងៃនេះ so amazing",
+      "n_chars": 18,
+      "n_tokens_with_specials": 6,
+      "n_unk": 0,
+      "roundtrip_exact": true,
+      "roundtrip_nfkc": true,
+      "decoded": "ថ្ងៃនេះ so amazing",
+      "pieces": [
+        "<s>",
+        "▁",
+        "ថ្ងៃនេះ",
+        "▁so",
+        "▁amazing",
+        "</s>"
+      ]
+    },
+    {
+      "language": "mixed",
+      "text": "Meeting នេះ boring ណាស់",
+      "n_chars": 23,
+      "n_tokens_with_specials": 8,
+      "n_unk": 0,
+      "roundtrip_exact": true,
+      "roundtrip_nfkc": true,
+      "decoded": "Meeting នេះ boring ណាស់",
+      "pieces": [
+        "<s>",
+        "▁Meeting",
+        "▁នេះ",
+        "▁bor",
+        "ing",
+        "▁",
+        "ណាស់",
+        "</s>"
+      ]
+    },
+    {
+      "language": "mixed",
+      "text": "ខ្ញុំ stress ពេក because of deadline",
+      "n_chars": 36,
+      "n_tokens_with_specials": 9,
+      "n_unk": 0,
+      "roundtrip_exact": true,
+      "roundtrip_nfkc": true,
+      "decoded": "ខ្ញុំ stress ពេក because of deadline",
+      "pieces": [
+        "<s>",
+        "▁ខ្ញុំ",
+        "▁stress",
+        "▁",
+        "ពេក",
+        "▁because",
+        "▁of",
+        "▁deadline",
+        "</s>"
+      ]
+    },
+    {
+      "language": "mixed",
+      "text": "Wow ម្ហូបនេះឆ្ងាញ់ណាស់ 😋",
+      "n_chars": 24,
+      "n_tokens_with_specials": 15,
+      "n_unk": 0,
+      "roundtrip_exact": true,
+      "roundtrip_nfkc": true,
+      "decoded": "Wow ម្ហូបនេះឆ្ងាញ់ណាស់ 😋",
+      "pieces": [
+        "<s>",
+        "▁Wow",
+        "▁",
+        "ម្",
+        "ហ",
+        "ូ",
+        "ប",
+        "នេះ",
+        "ឆ្",
+        "ង",
+        "ាញ់",
+        "ណាស់",
+        "▁",
+        "😋",
+        "</s>"
+      ]
+    }
+  ],
+  "model": {
+    "class": "XLMRobertaModel",
+    "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "hf_cache_repo_size_mb": 1077.4,
+    "load_seconds": 1.07,
+    "total_params": 278043648,
+    "word_embedding_params": 192001536,
+    "word_embedding_share": 0.6905,
+    "fp32_param_memory_mb": 1060.7,
+    "hidden_size": 768,
+    "num_layers": 12,
+    "num_heads": 12,
+    "max_position_embeddings": 514,
+    "dtype": "torch.float32"
+  },
+  "memory_after_model_load": {
+    "rss_mb": 1709.3,
+    "peak_wset_mb": 2115.6,
+    "system_available_mb": 3664.0
+  },
+  "module_inspection": {
+    "linear_leaf_names": [
+      "dense",
+      "key",
+      "query",
+      "value"
+    ],
+    "query_value_linear_count": 24,
+    "query_value_examples": [
+      "encoder.layer.0.attention.self.query",
+      "encoder.layer.0.attention.self.value"
+    ]
+  },
+  "inference_latency": {
+    "threads_4_len96_ms": 142.0,
+    "threads_6_len96_ms": 113.2,
+    "threads_8_len96_ms": 91.6,
+    "threads_14_len96_ms": 59.2,
+    "threads_14_len64_ms": 46.8,
+    "threads_14_len128_ms": 88.5
+  },
+  "batched_inference": {
+    "threads_6_bs16": {
+      "texts": 100,
+      "seconds": 1.57,
+      "texts_per_second": 63.6
+    },
+    "threads_6_bs32": {
+      "texts": 100,
+      "seconds": 1.46,
+      "texts_per_second": 68.5
+    },
+    "threads_8_bs16": {
+      "texts": 100,
+      "seconds": 1.26,
+      "texts_per_second": 79.1
+    },
+    "threads_8_bs32": {
+      "texts": 100,
+      "seconds": 1.17,
+      "texts_per_second": 85.8
+    },
+    "threads_14_bs16": {
+      "texts": 100,
+      "seconds": 0.87,
+      "texts_per_second": 114.4
+    },
+    "threads_14_bs32": {
+      "texts": 100,
+      "seconds": 0.77,
+      "texts_per_second": 130.3
+    }
+  },
+  "memory_after_inference": {
+    "rss_mb": 1751.3,
+    "peak_wset_mb": 2115.6,
+    "system_available_mb": 3641.0
+  },
+  "lora_probe": {
+    "lora_trainable_params": 294912,
+    "head_params": 7690,
+    "trainable_total": 302602,
+    "trainable_pct_of_all": 0.109,
+    "all_non_lora_encoder_params_frozen": true,
+    "lora_modules_wrapped": 24,
+    "steps": [
+      {
+        "threads": 14,
+        "batch_size": 1,
+        "seq_len": 96,
+        "gradient_checkpointing": false,
+        "step_seconds_median": 0.244,
+        "examples_per_second": 4.1,
+        "loss_finite": true,
+        "rss_mb": 1772.2,
+        "peak_wset_mb": 2115.6,
+        "system_available_mb": 3620.7
+      },
+      {
+        "threads": 14,
+        "batch_size": 4,
+        "seq_len": 96,
+        "gradient_checkpointing": false,
+        "step_seconds_median": 0.747,
+        "examples_per_second": 5.35,
+        "loss_finite": true,
+        "rss_mb": 1869.1,
+        "peak_wset_mb": 2115.6,
+        "system_available_mb": 3542.3
+      },
+      {
+        "threads": 14,
+        "batch_size": 8,
+        "seq_len": 96,
+        "gradient_checkpointing": false,
+        "step_seconds_median": 1.489,
+        "examples_per_second": 5.37,
+        "loss_finite": true,
+        "rss_mb": 1798.0,
+        "peak_wset_mb": 2291.9,
+        "system_available_mb": 3608.5
+      },
+      {
+        "threads": 14,
+        "batch_size": 8,
+        "seq_len": 128,
+        "gradient_checkpointing": false,
+        "step_seconds_median": 2.162,
+        "examples_per_second": 3.7,
+        "loss_finite": true,
+        "rss_mb": 1909.1,
+        "peak_wset_mb": 2539.1,
+        "system_available_mb": 3493.5
+      },
+      {
+        "threads": 14,
+        "batch_size": 16,
+        "seq_len": 128,
+        "gradient_checkpointing": false,
+        "step_seconds_median": 4.655,
+        "examples_per_second": 3.44,
+        "loss_finite": true,
+        "rss_mb": 1867.3,
+        "peak_wset_mb": 3340.9,
+        "system_available_mb": 3250.4
+      },
+      {
+        "threads": 8,
+        "batch_size": 1,
+        "seq_len": 96,
+        "gradient_checkpointing": false,
+        "step_seconds_median": 0.323,
+        "examples_per_second": 3.09,
+        "loss_finite": true,
+        "rss_mb": 1799.9,
+        "peak_wset_mb": 3340.9,
+        "system_available_mb": 3293.4
+      },
+      {
+        "threads": 8,
+        "batch_size": 8,
+        "seq_len": 96,
+        "gradient_checkpointing": false,
+        "step_seconds_median": 1.969,
+        "examples_per_second": 4.06,
+        "loss_finite": true,
+        "rss_mb": 1774.7,
+        "peak_wset_mb": 3340.9,
+        "system_available_mb": 3151.4
+      },
+      {
+        "threads": 14,
+        "batch_size": 8,
+        "seq_len": 128,
+        "gradient_checkpointing": true,
+        "step_seconds_median": 3.594,
+        "examples_per_second": 2.23,
+        "loss_finite": true,
+        "rss_mb": 1809.7,
+        "peak_wset_mb": 3340.9,
+        "system_available_mb": 3561.6
+      }
+    ],
+    "note": "Peak working set is monotonic; configs run smallest-first so each peak approximates that config's need.",
+    "gradient_checkpointing_compatible": true
+  },
+  "memory_final": {
+    "rss_mb": 1762.2,
+    "peak_wset_mb": 3340.9,
+    "system_available_mb": 3609.0
+  }
+}

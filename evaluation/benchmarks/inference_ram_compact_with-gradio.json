@@ -1,0 +1,38 @@
+{
+  "package": "models/khmersense-compact",
+  "with_gradio": true,
+  "stages": {
+    "python_start": {
+      "rss_mb": 19.3,
+      "peak_mb": 19.3,
+      "private_mb": 11.4
+    },
+    "after_import_torch": {
+      "rss_mb": 198.1,
+      "peak_mb": 198.1,
+      "private_mb": 789.4
+    },
+    "after_imports": {
+      "rss_mb": 300.7,
+      "peak_mb": 300.7,
+      "private_mb": 878.8
+    },
+    "after_load": {
+      "rss_mb": 498.4,
+      "peak_mb": 502.1,
+      "private_mb": 2335.8
+    },
+    "after_inference": {
+      "rss_mb": 851.4,
+      "peak_mb": 859.8,
+      "private_mb": 2503.5
+    }
+  },
+  "load_seconds": 10.98,
+  "format": "compact",
+  "parameters": 165133066,
+  "param_mb_fp32": 629.9,
+  "single_text_latency_ms_median": 102.1,
+  "batch100_seconds": 3.83,
+  "app_peak_mb": 859.8
+}

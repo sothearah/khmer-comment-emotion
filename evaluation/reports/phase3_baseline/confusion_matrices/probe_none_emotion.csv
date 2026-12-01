@@ -1,0 +1,8 @@
+,pred_joy,pred_sadness,pred_anger,pred_fear,pred_surprise,pred_stress,pred_neutral
+true_joy,38,0,1,0,2,0,61
+true_sadness,0,51,2,3,0,0,43
+true_anger,0,4,37,1,0,0,82
+true_fear,0,3,1,23,0,0,28
+true_surprise,1,2,2,0,32,0,51
+true_stress,0,0,0,0,0,0,0
+true_neutral,7,28,17,6,10,0,1517

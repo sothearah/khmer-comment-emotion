@@ -1,0 +1,152 @@
+/* KhmerMood - custom page styling on top of Gradio 6 */
+:root {
+  --km-bg: #f7f7f5; --km-surface: #ffffff; --km-border: #e4e4df; --km-text: #17181a;
+  --km-muted: #6b6f76; --km-accent: #10a37f; --km-accent-soft: rgba(16, 163, 127, .12); --km-track: #ececea;
+}
+.dark {
+  --km-bg: #111214; --km-surface: #17181b; --km-border: #2a2c31; --km-text: #ececec;
+  --km-muted: #9a9ea6; --km-accent: #34d399; --km-accent-soft: rgba(52, 211, 153, .12); --km-track: #2a2c31;
+}
+body, .gradio-container { background: var(--km-bg) !important; color: var(--km-text); }
+.gradio-container { max-width: 1240px !important; margin: 0 auto !important; padding: 0 28px !important; }
+footer { display: none !important; }
+
+/* Navigation */
+.km-navrow { align-items: center !important; border-bottom: 1px solid var(--km-border); padding: 6px 0; gap: 8px !important; }
+.km-navrow > div:first-child { flex: 1 1 auto !important; }
+.km-nav { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.km-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--km-text) !important; text-decoration: none !important; }
+.km-logo { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px;
+  background: var(--km-accent); color: #08110e; font-family: "Noto Sans Khmer", sans-serif; font-weight: 700; }
+.km-links { display: flex; gap: 26px; }
+.km-links a { color: var(--km-muted) !important; text-decoration: none !important; font-size: 15px; }
+.km-links a:hover { color: var(--km-text) !important; }
+.km-theme-btn { min-width: 110px !important; background: transparent !important; border: 1px solid var(--km-border) !important;
+  color: var(--km-muted) !important; box-shadow: none !important; }
+
+/* Hero */
+.km-top { margin-top: 42px !important; gap: 56px !important; align-items: flex-start !important; }
+.km-left, .km-tool { background: transparent !important; border: none !important; }
+.km-eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--km-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.km-hero h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1.06; letter-spacing: -.02em; font-weight: 700;
+  margin: 18px 0 20px; color: var(--km-text); }
+.km-lead { font-size: 17px; line-height: 1.65; color: var(--km-muted); max-width: 520px; }
+.km-lead b { color: var(--km-text); }
+.km-khmer { font-family: "Noto Sans Khmer", sans-serif; font-size: 17px; color: var(--km-muted); margin-top: 14px; }
+.km-stats { display: flex; gap: 38px; margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--km-border); flex-wrap: wrap; }
+.km-stats div { display: flex; flex-direction: column; }
+.km-stats b { font-size: 26px; color: var(--km-text); }
+.km-stats span { font-size: 13px; color: var(--km-muted); }
+.km-preview { margin-top: 26px; font-size: 13px; color: var(--km-muted); }
+
+/* Tool card */
+.km-tool .tabs { border: 1px solid var(--km-border) !important; border-radius: 14px !important; background: var(--km-surface) !important;
+  padding: 6px 18px 18px !important; }
+.km-tool textarea { font-size: 16px !important; font-family: "Inter", "Noto Sans Khmer", sans-serif !important; }
+.km-go { font-weight: 600 !important; }
+.km-empty { color: var(--km-muted); font-size: 14px; padding: 14px 2px; }
+
+/* Result */
+.km-result { margin-top: 6px; }
+.km-result-head { margin-bottom: 12px; }
+.km-result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.km-panel { border: 1px solid var(--km-border); border-radius: 12px; padding: 16px; background: var(--km-bg); }
+.km-big { display: flex; align-items: center; gap: 9px; font-size: 22px; font-weight: 650; margin: 8px 0 14px; color: var(--km-text); }
+.km-pct { margin-left: auto; font-size: 15px; color: var(--km-muted); font-weight: 500; }
+.km-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.km-bar { display: grid; grid-template-columns: 78px 1fr 42px; align-items: center; gap: 10px; font-size: 13px; margin: 7px 0; }
+.km-bar-k { color: var(--km-muted); }
+.km-bar-v { text-align: right; color: var(--km-muted); font-variant-numeric: tabular-nums; }
+.km-track { display: block; height: 6px; border-radius: 99px; background: var(--km-track); overflow: hidden; }
+.km-fill { display: block; height: 100%; border-radius: 99px; }
+.km-chip { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 99px; background: var(--km-accent-soft);
+  color: var(--km-accent); font-weight: 600; }
+.km-chip-sm { font-size: 11px; margin-top: 12px; background: transparent; border: 1px solid var(--km-border); color: var(--km-muted); font-weight: 500; }
+.km-note { font-size: 13px; color: var(--km-muted); margin: 12px 0 0; padding-left: 10px; border-left: 2px solid var(--km-accent); }
+.km-fine { font-size: 12px; color: var(--km-muted); margin-top: 12px; }
+.km-fine a { color: var(--km-accent) !important; }
+
+/* Batch summary */
+.km-summary { border: 1px solid var(--km-border); border-radius: 12px; padding: 16px; background: var(--km-bg); margin-bottom: 8px; }
+.km-sum-title { font-size: 13px; font-weight: 600; margin: 14px 0 6px; color: var(--km-text); }
+.km-stack { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--km-track); }
+.km-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 12px; color: var(--km-muted); }
+.km-leg i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+
+/* Sections */
+.km-section { margin-top: 72px; padding-top: 36px; border-top: 1px solid var(--km-border); }
+.km-section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.km-muted { color: var(--km-muted); font-size: 14px; }
+.km-cards { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--km-border); border-radius: 14px; overflow: hidden; }
+.km-card { padding: 22px; background: var(--km-surface); border-right: 1px solid var(--km-border); display: flex; flex-direction: column; }
+.km-card:last-child { border-right: none; }
+.km-card-text { font-size: 17px; line-height: 1.5; min-height: 78px; color: var(--km-text); font-family: "Inter", "Noto Sans Khmer", sans-serif; }
+.km-card-row { display: flex; justify-content: space-between; font-size: 14px; margin: 14px 0 8px; color: var(--km-text); }
+.km-card-row-sm { font-size: 13px; color: var(--km-muted); margin-top: 12px; }
+.km-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.km-metric { border: 1px solid var(--km-border); border-radius: 12px; padding: 18px; background: var(--km-surface); }
+.km-metric b { display: block; font-size: 30px; color: var(--km-text); font-variant-numeric: tabular-nums; }
+.km-metric span { font-size: 13px; color: var(--km-muted); }
+.km-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.km-table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--km-surface); border: 1px solid var(--km-border); border-radius: 12px; overflow: hidden; }
+.km-table th, .km-table td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--km-border); color: var(--km-text); }
+.km-table th { color: var(--km-muted); font-weight: 500; }
+.km-steps { padding-left: 20px; line-height: 1.75; color: var(--km-muted); font-size: 15px; }
+.km-steps b { color: var(--km-text); }
+.km-footer { margin: 64px 0 28px; padding-top: 20px; border-top: 1px solid var(--km-border); font-size: 13px; color: var(--km-muted); }
+.km-footer a { color: var(--km-accent) !important; }
+
+/* Small screens */
+@media (max-width: 900px) {
+  .km-top { flex-direction: column !important; gap: 24px !important; }
+  .km-cards, .km-metrics { grid-template-columns: 1fr 1fr; }
+  .km-card:nth-child(2) { border-right: none; }
+  .km-result-grid, .km-two { grid-template-columns: 1fr; }
+  .km-links { display: none; }
+}
+@media (max-width: 560px) { .km-cards, .km-metrics { grid-template-columns: 1fr; } .km-card { border-right: none; } }
+
+/* ---------------- KhmerMood Insights dashboard ---------------- */
+.km-brand-sub { font-weight: 500; color: var(--km-muted); margin-left: -4px; }
+#report { margin-top: 40px; }
+.km-dash { border: 1px solid var(--km-border); border-radius: 16px; background: var(--km-surface); padding: 26px; }
+.km-dash-empty { text-align: center; color: var(--km-muted); padding: 46px 26px; border-style: dashed; }
+.km-dash-empty p { margin-top: 10px; }
+.km-error { border-color: #e5675f; color: var(--km-text); }
+.km-dash-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.km-dash-head h2 { font-size: 24px; margin: 6px 0 0; color: var(--km-text); }
+.km-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 14px; }
+.km-kpi { border: 1px solid var(--km-border); border-radius: 12px; padding: 14px 16px; background: var(--km-bg); }
+.km-kpi b { display: block; font-size: 26px; color: var(--km-text); text-transform: capitalize; font-variant-numeric: tabular-nums; }
+.km-kpi span { font-size: 12px; color: var(--km-muted); }
+.km-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.km-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+.km-block { border: 1px solid var(--km-border); border-radius: 12px; padding: 16px; background: var(--km-bg); }
+.km-wide { margin-bottom: 12px; }
+.km-block-title { font-size: 14px; font-weight: 650; color: var(--km-text); margin-bottom: 10px; display: flex; gap: 10px; align-items: baseline; }
+.km-meta { font-size: 12px; color: var(--km-muted); font-weight: 400; margin-left: auto; white-space: nowrap; }
+.km-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.km-topic { border: 1px solid var(--km-border); border-radius: 10px; padding: 12px 14px; background: var(--km-surface); }
+.km-topic-head { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--km-text); font-family: "Inter", "Noto Sans Khmer", sans-serif; }
+.km-topic-bar { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin: 10px 0 8px; }
+.km-topic-bar .km-meta { margin-left: 0; }
+.km-flag { font-size: 11px; font-weight: 700; color: #fff; background: #e5675f; border-radius: 99px; padding: 2px 8px; }
+.km-quote { font-size: 13px; color: var(--km-muted); margin: 0; line-height: 1.5; font-family: "Inter", "Noto Sans Khmer", sans-serif; }
+.km-list { list-style: none; padding: 0; margin: 0; }
+.km-list li { display: flex; gap: 8px; align-items: baseline; font-size: 13px; line-height: 1.5; padding: 7px 0;
+  border-bottom: 1px solid var(--km-border); color: var(--km-text); font-family: "Inter", "Noto Sans Khmer", sans-serif; }
+.km-list li:last-child { border-bottom: none; }
+.km-list .km-dot { flex: 0 0 auto; transform: translateY(-1px); }
+.km-svg { width: 100%; height: auto; }
+.km-ax { font-size: 11px; fill: var(--km-muted); }
+.km-downloads { margin-top: 12px !important; }
+.km-acc { margin-top: 12px !important; border: 1px solid var(--km-border) !important; border-radius: 12px !important; }
+.km-how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.km-how div { border: 1px solid var(--km-border); border-radius: 12px; padding: 16px; background: var(--km-surface); }
+.km-how b { color: var(--km-text); }
+.km-how p { font-size: 14px; color: var(--km-muted); line-height: 1.6; margin: 8px 0 0; }
+@media (max-width: 900px) {
+  .km-kpis { grid-template-columns: repeat(2, 1fr); }
+  .km-grid2, .km-grid3, .km-how { grid-template-columns: 1fr; }
+}

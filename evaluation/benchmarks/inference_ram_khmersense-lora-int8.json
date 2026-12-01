@@ -1,0 +1,36 @@
+{
+  "package": "models/khmersense-lora-int8",
+  "stages": {
+    "python_start": {
+      "rss_mb": 19.1,
+      "peak_mb": 19.1,
+      "private_mb": 11.1
+    },
+    "after_import_torch": {
+      "rss_mb": 198.1,
+      "peak_mb": 198.1,
+      "private_mb": 789.2
+    },
+    "after_imports": {
+      "rss_mb": 217.8,
+      "peak_mb": 217.8,
+      "private_mb": 808.7
+    },
+    "after_load": {
+      "rss_mb": 701.2,
+      "peak_mb": 704.8,
+      "private_mb": 2248.2
+    },
+    "after_inference": {
+      "rss_mb": 754.8,
+      "peak_mb": 755.2,
+      "private_mb": 2318.0
+    }
+  },
+  "load_seconds": 3.25,
+  "parameters": 80115466,
+  "param_mb_fp32": 305.6,
+  "single_text_latency_ms_median": 17.2,
+  "batch100_seconds": 0.39,
+  "app_peak_mb": 755.2
+}

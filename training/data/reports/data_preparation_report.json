@@ -1,0 +1,412 @@
+{
+  "config": {
+    "seed": 42,
+    "split_fractions": {
+      "train": 0.8,
+      "validation": 0.1,
+      "test": 0.1
+    },
+    "near_dup": {
+      "shingle_chars": 5,
+      "num_perm": 128,
+      "jaccard_threshold": 0.8
+    }
+  },
+  "stages": {
+    "loaded": 54263,
+    "dropped_empty": 0,
+    "dropped_no_content": 28,
+    "dropped_no_target_label": 6666,
+    "dropped_duplicate_label_conflict": 294,
+    "dropped_exact_duplicate": 433,
+    "final_rows": 46842
+  },
+  "environment": {
+    "python": "3.12.10",
+    "pandas": "3.1.1",
+    "built_utc": "2026-11-30T15:33:37+00:00"
+  },
+  "sources_manifest": {
+    "go_emotions": {
+      "name": "go_emotions",
+      "repo_id": "google-research-datasets/go_emotions",
+      "source_url": "https://huggingface.co/datasets/google-research-datasets/go_emotions",
+      "revision": "add492243ff905527e67aeb8b80c082af02207c3",
+      "license_as_stated": "apache-2.0 (card); text originates from Reddit comments",
+      "gated": false,
+      "retrieved_utc": "2026-11-30T14:57:49+00:00",
+      "files": [
+        {
+          "path": "training/data/raw/go_emotions/simplified/train-00000-of-00001.parquet",
+          "bytes": 2767678,
+          "sha256": "b7d74279616ae7c9b8374ab62ea9f9d6504d36a577bb17f745d720dc2b0d4e76"
+        },
+        {
+          "path": "training/data/raw/go_emotions/simplified/validation-00000-of-00001.parquet",
+          "bytes": 350063,
+          "sha256": "d46ad5633c4fa41829d22d549743a7bf858d94129536a02af7280c281db5e63a"
+        },
+        {
+          "path": "training/data/raw/go_emotions/simplified/test-00000-of-00001.parquet",
+          "bytes": 346630,
+          "sha256": "fd0953e535ba2569edc6a1daaa1133f8e4b9071691d540c9bab812fda132bc26"
+        },
+        {
+          "path": "training/data/raw/go_emotions/raw/train-00000-of-00001.parquet",
+          "bytes": 24828322,
+          "sha256": "5de61486d0b557920f960cbe8b7579f51cdea2d80e74cf647b583967a3642a68"
+        },
+        {
+          "path": "training/data/raw/go_emotions/README.md",
+          "bytes": 9399,
+          "sha256": "0a5a9f3a949cce822f6d7453b91433b9fac739187f51ecc665fc5b8a6ec291ba"
+        }
+      ],
+      "status": "ok"
+    },
+    "dair_ai_emotion": {
+      "name": "dair_ai_emotion",
+      "repo_id": "dair-ai/emotion",
+      "source_url": "https://huggingface.co/datasets/dair-ai/emotion",
+      "revision": "cab853a1dbdf4c42c2b3ef2173804746df8825fe",
+      "license_as_stated": "other: 'educational and research purposes only' (card); annotations machine-generated",
+      "gated": false,
+      "retrieved_utc": "2026-11-30T14:58:12+00:00",
+      "files": [
+        {
+          "path": "training/data/raw/dair_ai_emotion/split/train-00000-of-00001.parquet",
+          "bytes": 1030740,
+          "sha256": "10817f0f2ea42358bc62f69a09dfb8bd71701727df6d5a387bea742f3ea06417"
+        },
+        {
+          "path": "training/data/raw/dair_ai_emotion/split/validation-00000-of-00001.parquet",
+          "bytes": 127466,
+          "sha256": "c70f0e660b5ebd1ea9a37d2a851f516f08a6d6477cdfc11be204e22a2f1102fd"
+        },
+        {
+          "path": "training/data/raw/dair_ai_emotion/split/test-00000-of-00001.parquet",
+          "bytes": 128987,
+          "sha256": "6f8407fa1ca9c310f55781f082ed73812f6551e8dda2c61973123a121869245b"
+        },
+        {
+          "path": "training/data/raw/dair_ai_emotion/README.md",
+          "bytes": 9052,
+          "sha256": "7b10e5670f3e5b0a12274e90aad8f85fc48d8e25eccb4e4c16933cd8b7dfc373"
+        }
+      ],
+      "status": "ok"
+    },
+    "khmer_text_emotional": {
+      "name": "khmer_text_emotional",
+      "repo_id": "phonsobon/Text_Emotional_kh",
+      "source_url": "https://huggingface.co/datasets/phonsobon/Text_Emotional_kh",
+      "revision": "53ca7995aa0e77823f552c17817a438652582524",
+      "license_as_stated": "apache-2.0 (card); provenance/annotation method not documented",
+      "gated": true,
+      "retrieved_utc": "2026-11-30T15:28:18+00:00",
+      "files": [],
+      "status": "skipped: gated - request access on the dataset page, then `hf auth login`"
+    },
+    "khmer_polarity": {
+      "name": "khmer_polarity",
+      "repo_id": "rinabuoy/Khmer-Polarity",
+      "source_url": "https://huggingface.co/datasets/rinabuoy/Khmer-Polarity",
+      "revision": "a7862d6bc43fb7c55fa28f9ff402e4755a0d4163",
+      "license_as_stated": "NONE STATED (card has no license) - inspection only, do not redistribute",
+      "gated": true,
+      "retrieved_utc": "2026-11-30T15:28:19+00:00",
+      "files": [],
+      "status": "skipped: gated - request access on the dataset page, then `hf auth login`"
+    }
+  },
+  "khmer_sources": {
+    "khmer_text_emotional": "not available (gated, access pending)",
+    "khmer_polarity": "not available (gated, access pending)"
+  },
+  "go_emotions": {
+    "rows_loaded": 54263,
+    "emotion_reason": {
+      "mapped": 20796,
+      "unsupported": 24650,
+      "multi_label": 8817
+    },
+    "emotion_unsupported_labels": {
+      "admiration": 3384,
+      "gratitude": 2378,
+      "approval": 2367,
+      "amusement": 2046,
+      "annoyance": 1809,
+      "disapproval": 1809,
+      "love": 1760,
+      "curiosity": 1729,
+      "optimism": 1087,
+      "confusion": 1057,
+      "disappointment": 888,
+      "caring": 831,
+      "realization": 749,
+      "disgust": 635,
+      "excitement": 619,
+      "desire": 497,
+      "remorse": 437,
+      "embarrassment": 246,
+      "nervousness": 105,
+      "relief": 103,
+      "pride": 67,
+      "grief": 47
+    },
+    "sentiment_reason": {
+      "mapped": 46695,
+      "ambiguous_only": 4805,
+      "neutral_with_emotion": 1751,
+      "mixed_polarity": 1012
+    }
+  },
+  "dropped_no_content_examples": [
+    "[NAME]",
+    "[NAME]!",
+    "/[NAME]",
+    "~ [NAME]",
+    "- [NAME]",
+    "[NAME]",
+    "[NAME] !!!",
+    "[NAME]?!?!?!",
+    "[NAME]. [NAME].",
+    "[NAME].",
+    "[NAME].",
+    ":^(",
+    "[NAME].",
+    "[NAME] 3!",
+    "[NAME]",
+    "[NAME].",
+    "[NAME]!",
+    "[NAME]",
+    "[NAME]",
+    ":(("
+  ],
+  "dropped_no_target_label_source_labels": {
+    "curiosity": 1729,
+    "confusion": 1057,
+    "realization": 749,
+    "approval,neutral": 239,
+    "confusion,curiosity": 207,
+    "annoyance,neutral": 164,
+    "curiosity,neutral": 144,
+    "disapproval,neutral": 128,
+    "admiration,neutral": 110,
+    "confusion,neutral": 100,
+    "realization,neutral": 88,
+    "anger,neutral": 77,
+    "disappointment,neutral": 73,
+    "amusement,neutral": 73,
+    "caring,neutral": 70
+  },
+  "duplicate_conflict_examples": [
+    {
+      "text": "FBI!! OPEN UP!!!",
+      "sentiment": "neutral",
+      "emotion": "neutral",
+      "source_labels": "neutral"
+    },
+    {
+      "text": "By [NAME]! That’s [NAME] music!",
+      "sentiment": "positive",
+      "emotion": "joy",
+      "source_labels": "joy"
+    },
+    {
+      "text": "Wow.",
+      "sentiment": NaN,
+      "emotion": "surprise",
+      "source_labels": "surprise"
+    },
+    {
+      "text": "Happy Cake Day! :)",
+      "sentiment": "positive",
+      "emotion": NaN,
+      "source_labels": "amusement"
+    },
+    {
+      "text": "oh my [NAME]",
+      "sentiment": NaN,
+      "emotion": "surprise",
+      "source_labels": "surprise"
+    },
+    {
+      "text": "Weird flex but okay",
+      "sentiment": "neutral",
+      "emotion": "neutral",
+      "source_labels": "neutral"
+    },
+    {
+      "text": "Wow!!!",
+      "sentiment": "positive",
+      "emotion": NaN,
+      "source_labels": "excitement,surprise"
+    },
+    {
+      "text": "No, they aren’t.",
+      "sentiment": "neutral",
+      "emotion": "neutral",
+      "source_labels": "neutral"
+    },
+    {
+      "text": "What the hell",
+      "sentiment": "negative",
+      "emotion": NaN,
+      "source_labels": "anger,annoyance"
+    },
+    {
+      "text": "A surprise to be sure, but a welcome one.",
+      "sentiment": "positive",
+      "emotion": NaN,
+      "source_labels": "optimism"
+    }
+  ],
+  "near_duplicates": {
+    "candidate_pairs": 106,
+    "groups_with_2plus_rows": 75,
+    "rows_in_multi_row_groups": 171,
+    "largest_group": 5,
+    "example_pairs": [
+      {
+        "a": "Very interesting. Thx",
+        "b": "Very interesting!!!"
+      },
+      {
+        "a": "Awesome. Thanks!",
+        "b": "awesome thank u!!"
+      },
+      {
+        "a": "Ah, thank you",
+        "b": "why thank you!"
+      },
+      {
+        "a": "Ah, thank you",
+        "b": "Oh! Thank you!"
+      },
+      {
+        "a": "Ah, thank you",
+        "b": "Lol, thank you!"
+      },
+      {
+        "a": "It's embarrassing!",
+        "b": "How embarrassing."
+      },
+      {
+        "a": "I love this 😂",
+        "b": "I love this"
+      },
+      {
+        "a": "I love this 😂",
+        "b": "I love this! 🇦🇺"
+      }
+    ]
+  },
+  "leakage_checks": {
+    "exact_train&validation": 0,
+    "near_dup_group_train&validation": 0,
+    "exact_train&test": 0,
+    "near_dup_group_train&test": 0,
+    "exact_validation&test": 0,
+    "near_dup_group_validation&test": 0
+  },
+  "splits": {
+    "train": {
+      "rows": 37472,
+      "emotion": {
+        "<none>": 21062,
+        "neutral": 12671,
+        "anger": 991,
+        "joy": 814,
+        "sadness": 789,
+        "surprise": 708,
+        "fear": 437
+      },
+      "sentiment": {
+        "positive": 15612,
+        "neutral": 12671,
+        "negative": 8481,
+        "<none>": 708
+      },
+      "language": {
+        "english": 37466,
+        "other": 6
+      },
+      "sentiment_source": {
+        "weak_from_goemotions_emotion": 36764,
+        "<none>": 708
+      },
+      "both_labels": 15702,
+      "emotion_only": 708,
+      "sentiment_only": 21062
+    },
+    "validation": {
+      "rows": 4685,
+      "emotion": {
+        "<none>": 2632,
+        "neutral": 1585,
+        "anger": 124,
+        "joy": 102,
+        "sadness": 99,
+        "surprise": 88,
+        "fear": 55
+      },
+      "sentiment": {
+        "positive": 1952,
+        "neutral": 1585,
+        "negative": 1060,
+        "<none>": 88
+      },
+      "language": {
+        "english": 4684,
+        "other": 1
+      },
+      "sentiment_source": {
+        "weak_from_goemotions_emotion": 4597,
+        "<none>": 88
+      },
+      "both_labels": 1965,
+      "emotion_only": 88,
+      "sentiment_only": 2632
+    },
+    "test": {
+      "rows": 4685,
+      "emotion": {
+        "<none>": 2632,
+        "neutral": 1585,
+        "anger": 124,
+        "joy": 101,
+        "sadness": 99,
+        "surprise": 89,
+        "fear": 55
+      },
+      "sentiment": {
+        "positive": 1950,
+        "neutral": 1585,
+        "negative": 1061,
+        "<none>": 89
+      },
+      "language": {
+        "english": 4684,
+        "other": 1
+      },
+      "sentiment_source": {
+        "weak_from_goemotions_emotion": 4596,
+        "<none>": 89
+      },
+      "both_labels": 1964,
+      "emotion_only": 89,
+      "sentiment_only": 2632
+    }
+  },
+  "missing_target_classes": {
+    "emotion": [
+      "stress"
+    ],
+    "sentiment": [],
+    "language": [
+      "khmer",
+      "mixed"
+    ]
+  }
+}

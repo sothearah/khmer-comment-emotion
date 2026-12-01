@@ -1,0 +1,24 @@
+{
+  "base_model": "FacebookAI/xlm-roberta-base",
+  "base_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+  "pooling": "mean",
+  "head_type": "mlp",
+  "head_dropout": 0.1,
+  "max_length": 96,
+  "sentiment_weight": 1.0,
+  "emotion_weight": 1.0,
+  "sentiment_labels": [
+    "positive",
+    "neutral",
+    "negative"
+  ],
+  "emotion_labels": [
+    "joy",
+    "sadness",
+    "anger",
+    "fear",
+    "surprise",
+    "stress",
+    "neutral"
+  ]
+}

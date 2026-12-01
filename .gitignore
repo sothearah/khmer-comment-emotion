@@ -1,0 +1,43 @@
+# Environments & secrets
+.venv/
+venv/
+.env
+.env.*
+*.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data & model artifacts (large / license-restricted — do not commit)
+training/data/raw/
+training/data/processed/
+training/data/splits/
+# Hand-labelled gold data contains third-party comments: keep local
+training/data/gold/*
+!training/data/gold/gold_template.csv
+training/outputs/
+models/
+*.safetensors
+*.bin
+*.pt
+*.onnx
+
+# Frontend
+node_modules/
+.next/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Exported model package (published to Hugging Face, too large for GitHub)
+hf_model/package/
+*.npy
+
+# Gradio runtime files
+.gradio/

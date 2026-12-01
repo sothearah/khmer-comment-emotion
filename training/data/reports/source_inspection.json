@@ -1,0 +1,469 @@
+{
+  "go_emotions_simplified": {
+    "splits": {
+      "train": {
+        "rows": 43410,
+        "columns": {
+          "text": "str",
+          "labels": "object",
+          "id": "str"
+        },
+        "null_text": 0,
+        "empty_text": 0,
+        "exact_duplicate_rows_text": 184,
+        "normalized_duplicate_text": 221,
+        "chars": {
+          "min": 2,
+          "p50": 65.0,
+          "p95": 131.0,
+          "max": 703
+        },
+        "script_mix": {
+          "khmer_only": 0,
+          "latin_only": 43407,
+          "both": 0,
+          "neither": 3
+        },
+        "labels_per_example": {
+          "1": 36308,
+          "2": 6541,
+          "3": 532,
+          "4": 28,
+          "5": 1
+        },
+        "single_label_distribution": {
+          "neutral": 12823,
+          "admiration": 2710,
+          "approval": 1873,
+          "gratitude": 1857,
+          "amusement": 1652,
+          "annoyance": 1451,
+          "love": 1427,
+          "disapproval": 1402,
+          "curiosity": 1389,
+          "anger": 1025,
+          "optimism": 861,
+          "confusion": 858,
+          "joy": 853,
+          "sadness": 817,
+          "surprise": 720,
+          "disappointment": 709,
+          "caring": 649,
+          "realization": 586,
+          "excitement": 510,
+          "disgust": 498,
+          "fear": 430,
+          "desire": 389,
+          "remorse": 353,
+          "embarrassment": 203,
+          "relief": 88,
+          "nervousness": 85,
+          "pride": 51,
+          "grief": 39
+        },
+        "single_label_in_target_taxonomy": 16668,
+        "single_label_in_target_by_class": {
+          "neutral": 12823,
+          "anger": 1025,
+          "joy": 853,
+          "sadness": 817,
+          "surprise": 720,
+          "fear": 430
+        },
+        "placeholder_tokens": {
+          "[NAME]": 6059,
+          "[RELIGION]": 92
+        }
+      },
+      "validation": {
+        "rows": 5426,
+        "columns": {
+          "text": "str",
+          "labels": "object",
+          "id": "str"
+        },
+        "null_text": 0,
+        "empty_text": 0,
+        "exact_duplicate_rows_text": 3,
+        "normalized_duplicate_text": 5,
+        "chars": {
+          "min": 5,
+          "p50": 64.0,
+          "p95": 133.0,
+          "max": 187
+        },
+        "script_mix": {
+          "khmer_only": 0,
+          "latin_only": 5426,
+          "both": 0,
+          "neither": 0
+        },
+        "labels_per_example": {
+          "1": 4548,
+          "2": 809,
+          "3": 62,
+          "4": 7
+        },
+        "single_label_distribution": {
+          "neutral": 1592,
+          "admiration": 326,
+          "gratitude": 261,
+          "approval": 258,
+          "disapproval": 212,
+          "amusement": 208,
+          "love": 173,
+          "annoyance": 164,
+          "curiosity": 164,
+          "optimism": 119,
+          "anger": 109,
+          "joy": 106,
+          "confusion": 102,
+          "caring": 96,
+          "surprise": 95,
+          "disappointment": 91,
+          "sadness": 84,
+          "realization": 74,
+          "disgust": 61,
+          "fear": 58,
+          "desire": 52,
+          "excitement": 52,
+          "remorse": 40,
+          "embarrassment": 20,
+          "pride": 9,
+          "relief": 8,
+          "nervousness": 8,
+          "grief": 6
+        },
+        "single_label_in_target_taxonomy": 2044,
+        "single_label_in_target_by_class": {
+          "neutral": 1592,
+          "anger": 109,
+          "joy": 106,
+          "surprise": 95,
+          "sadness": 84,
+          "fear": 58
+        },
+        "placeholder_tokens": {
+          "[NAME]": 737,
+          "[RELIGION]": 7
+        }
+      },
+      "test": {
+        "rows": 5427,
+        "columns": {
+          "text": "str",
+          "labels": "object",
+          "id": "str"
+        },
+        "null_text": 0,
+        "empty_text": 0,
+        "exact_duplicate_rows_text": 6,
+        "normalized_duplicate_text": 6,
+        "chars": {
+          "min": 5,
+          "p50": 65.0,
+          "p95": 131.0,
+          "max": 184
+        },
+        "script_mix": {
+          "khmer_only": 0,
+          "latin_only": 5427,
+          "both": 0,
+          "neither": 0
+        },
+        "labels_per_example": {
+          "1": 4590,
+          "2": 774,
+          "3": 61,
+          "4": 2
+        },
+        "single_label_distribution": {
+          "neutral": 1606,
+          "admiration": 348,
+          "gratitude": 260,
+          "approval": 236,
+          "disapproval": 195,
+          "annoyance": 194,
+          "amusement": 186,
+          "curiosity": 176,
+          "love": 160,
+          "anger": 131,
+          "optimism": 107,
+          "sadness": 102,
+          "confusion": 97,
+          "joy": 93,
+          "realization": 89,
+          "disappointment": 88,
+          "surprise": 87,
+          "caring": 86,
+          "disgust": 76,
+          "fear": 65,
+          "excitement": 57,
+          "desire": 56,
+          "remorse": 44,
+          "embarrassment": 23,
+          "nervousness": 12,
+          "pride": 7,
+          "relief": 7,
+          "grief": 2
+        },
+        "single_label_in_target_taxonomy": 2084,
+        "single_label_in_target_by_class": {
+          "neutral": 1606,
+          "anger": 131,
+          "sadness": 102,
+          "joy": 93,
+          "surprise": 87,
+          "fear": 65
+        },
+        "placeholder_tokens": {
+          "[NAME]": 762,
+          "[RELIGION]": 22
+        }
+      }
+    },
+    "cross_split_normalized_text_overlap": {
+      "train&validation": 46,
+      "train&test": 37,
+      "validation&test": 11
+    },
+    "samples_train_single_label": {
+      "joy": [
+        "I skipped the Oilers game for a birthday party for a cat. I’m glad I did that instead.",
+        "Makes me very happy indeed.",
+        "Name one thing this person in power has said or done that’s racist. This should be fun.."
+      ],
+      "sadness": [
+        "Sad and very true though. Case in point.",
+        "Absolutely. It's exhausting.",
+        "Outdoor cats have a lifespan of about 5 years so allowing them outside is basically a prolonged death sentence."
+      ],
+      "anger": [
+        "Get out asap.",
+        "That is an exceedingly rare failure. I read an article about this guy. He was just stupid and stopped there.",
+        "I can hear [NAME] now: \"Why don't I have a mic why don't I have a mic FUCK I need a mic\""
+      ],
+      "fear": [
+        "[NAME] here...that guac looks horrible",
+        "I’m scared for y’all saying Undone.",
+        "Yeah but scary brown people. Ever thought of that libtard? /s ^just ^^in ^^^case"
+      ],
+      "surprise": [
+        "I’m surprised they arnt argonians",
+        "[NAME] fucking christ. When [NAME] came into the league he was pretty much as skinny as [NAME] is now. And look at the dude now.",
+        "Oh [NAME], oh no, no no no"
+      ],
+      "neutral": [
+        "Its like a tiny hat. A silly itty bitty hat.",
+        "Hey he's not the one running [NAME] Twitter account can't blame him for that.",
+        "That's how drivers recycle \"lost and found\" phones."
+      ],
+      "nervousness": [
+        "also anxious that people will be angry or surprised or upset at me for me never telling people about this before",
+        "this made me stop subconsciously breathing and now I can't stop thinking about it",
+        "I always get concerned when I see Nono standing at the stove or being instructed to pick Milania up from demon spawn practice."
+      ],
+      "love": [
+        "We still luv u",
+        "I love you. I think that helps me a lot.",
+        "I feel a connection to this woman"
+      ]
+    }
+  },
+  "go_emotions_raw": {
+    "rows_rater_annotations": 211225,
+    "unique_comments": 58011,
+    "unique_raters": 82,
+    "raters_per_comment": {
+      "1": 70,
+      "2": 592,
+      "3": 37335,
+      "4": 2104,
+      "5": 17910
+    },
+    "comments_flagged_very_unclear_by_any_rater": 0,
+    "subreddits": 483,
+    "agreement_by_label": {
+      "joy": {
+        "comments_with_any_vote": 5718,
+        "share_with_2plus_votes": 0.312
+      },
+      "sadness": {
+        "comments_with_any_vote": 4676,
+        "share_with_2plus_votes": 0.348
+      },
+      "anger": {
+        "comments_with_any_vote": 5652,
+        "share_with_2plus_votes": 0.347
+      },
+      "fear": {
+        "comments_with_any_vote": 2142,
+        "share_with_2plus_votes": 0.357
+      },
+      "surprise": {
+        "comments_with_any_vote": 3830,
+        "share_with_2plus_votes": 0.347
+      },
+      "neutral": {
+        "comments_with_any_vote": 31523,
+        "share_with_2plus_votes": 0.564
+      },
+      "nervousness": {
+        "comments_with_any_vote": 1557,
+        "share_with_2plus_votes": 0.134
+      }
+    }
+  },
+  "dair_ai_emotion": {
+    "splits": {
+      "train": {
+        "rows": 16000,
+        "columns": {
+          "text": "str",
+          "label": "int64",
+          "label_name": "str"
+        },
+        "null_text": 0,
+        "empty_text": 0,
+        "exact_duplicate_rows_text": 31,
+        "normalized_duplicate_text": 31,
+        "chars": {
+          "min": 7,
+          "p50": 86.0,
+          "p95": 207.04999999999927,
+          "max": 300
+        },
+        "script_mix": {
+          "khmer_only": 0,
+          "latin_only": 16000,
+          "both": 0,
+          "neither": 0
+        },
+        "label_distribution": {
+          "joy": 5362,
+          "sadness": 4666,
+          "anger": 2159,
+          "fear": 1937,
+          "love": 1304,
+          "surprise": 572
+        },
+        "has_uppercase": 0,
+        "has_punctuation": 0,
+        "texts_with_conflicting_labels": 30
+      },
+      "validation": {
+        "rows": 2000,
+        "columns": {
+          "text": "str",
+          "label": "int64",
+          "label_name": "str"
+        },
+        "null_text": 0,
+        "empty_text": 0,
+        "exact_duplicate_rows_text": 2,
+        "normalized_duplicate_text": 2,
+        "chars": {
+          "min": 11,
+          "p50": 85.0,
+          "p95": 201.04999999999995,
+          "max": 295
+        },
+        "script_mix": {
+          "khmer_only": 0,
+          "latin_only": 2000,
+          "both": 0,
+          "neither": 0
+        },
+        "label_distribution": {
+          "joy": 704,
+          "sadness": 550,
+          "anger": 275,
+          "fear": 212,
+          "love": 178,
+          "surprise": 81
+        },
+        "has_uppercase": 0,
+        "has_punctuation": 0,
+        "texts_with_conflicting_labels": 2
+      },
+      "test": {
+        "rows": 2000,
+        "columns": {
+          "text": "str",
+          "label": "int64",
+          "label_name": "str"
+        },
+        "null_text": 0,
+        "empty_text": 0,
+        "exact_duplicate_rows_text": 0,
+        "normalized_duplicate_text": 0,
+        "chars": {
+          "min": 14,
+          "p50": 86.0,
+          "p95": 207.0,
+          "max": 296
+        },
+        "script_mix": {
+          "khmer_only": 0,
+          "latin_only": 2000,
+          "both": 0,
+          "neither": 0
+        },
+        "label_distribution": {
+          "joy": 695,
+          "sadness": 581,
+          "anger": 275,
+          "fear": 224,
+          "love": 159,
+          "surprise": 66
+        },
+        "has_uppercase": 0,
+        "has_punctuation": 0,
+        "texts_with_conflicting_labels": 0
+      }
+    },
+    "cross_split_normalized_text_overlap": {
+      "train&validation": 5,
+      "train&test": 11,
+      "validation&test": 3
+    },
+    "samples_train": {
+      "sadness": [
+        "i was beginning to feel almost jaded by backpacking i guess the endless bouncing around a title comfort v cash my backpacker struggle with overland travel href http www",
+        "i was hurt by this comment because it made me feel unimportant and like he wants to date many women",
+        "i feel these unwelcome guests beginning to take hold of me i will retreat to pray if but only for a moment"
+      ],
+      "joy": [
+        "i really like in choir the people who i feel are really friends in choir who are sincere to me are not going for the trip and i feel really lost",
+        "i miss everybody i am still feeling relieved because i am pretty sure i will be able to catch up on much needed sleep that has eluded me the last couple of days",
+        "i have just good news to share and it feels so amazing just being able to sit here and feel relief and sunshine"
+      ],
+      "love": [
+        "im feeling a little romantic",
+        "i miss the feeling of loving",
+        "i feel compassionate toward myself and my bodys new limitations which i need to become accustomed to as time takes me further into middle age and aging"
+      ],
+      "anger": [
+        "i was left feeling bothered by it for a long time afterwards",
+        "i feel like im in a whirlwind and the next im trying not to be too impatient as i wait",
+        "i was dwelling on the current state of my life i was unsure about my place in life and what i was going to do with it and i was feeling a bit bitter at god because of it"
+      ],
+      "fear": [
+        "i was talking to elder ditlevsen the other day about my plans at college and things and how you guys were all way excited for me to get back and he told me that he remembered feeling a little nervous as a parent",
+        "every time i meet a certain dog that has once bitten me",
+        "i almost didn t want to post these because i can sometimes feel intimidated by the amazingness of other mom bloggers who seem to have perfectly organized homes and entertained children"
+      ],
+      "surprise": [
+        "i feel like in a way i kinda shocked my body by changing my calorie intake",
+        "i feel like im getting there i have to admit i was stunned when i realized my list my entire laundry list of here to for impossible pie in the sky dreams",
+        "i am feeling a curious sense of relief a lightness that i never thought possible back when sex seemed to be the most desirable of desires and the ultimate act of self validation"
+      ]
+    }
+  },
+  "khmer_text_emotional": {
+    "status": "not downloaded (gated)"
+  },
+  "khmer_polarity": {
+    "status": "not downloaded (gated)"
+  }
+}

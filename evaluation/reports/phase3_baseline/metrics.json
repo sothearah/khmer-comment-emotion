@@ -1,0 +1,2336 @@
+{
+  "run_info": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1",
+    "threads": 14,
+    "on_ac_power": true,
+    "model_config": {
+      "base_model": "FacebookAI/xlm-roberta-base",
+      "base_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "pooling": "mean",
+      "head_type": "mlp",
+      "head_dropout": 0.1,
+      "max_length": 96,
+      "sentiment_weight": 1.0,
+      "emotion_weight": 1.0,
+      "sentiment_labels": [
+        "positive",
+        "neutral",
+        "negative"
+      ],
+      "emotion_labels": [
+        "joy",
+        "sadness",
+        "anger",
+        "fear",
+        "surprise",
+        "stress",
+        "neutral"
+      ]
+    },
+    "probe_config": {
+      "epochs": 15,
+      "batch_size": 64,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "class_weighting": [
+        "none",
+        "inverse_sqrt"
+      ]
+    },
+    "seed": 42,
+    "shape_check": {
+      "input_ids": [
+        3,
+        6
+      ],
+      "pooled": [
+        3,
+        768
+      ],
+      "sentiment_logits": [
+        3,
+        3
+      ],
+      "emotion_logits": [
+        3,
+        7
+      ]
+    },
+    "parameters_frozen_probe": {
+      "total": 278641930,
+      "trainable": 1188874,
+      "trainable_pct": 0.4267
+    },
+    "encoding": {
+      "train": {
+        "cached": false,
+        "seconds": 646.1,
+        "texts_per_second": 58.0
+      },
+      "validation": {
+        "cached": false,
+        "seconds": 86.5,
+        "texts_per_second": 54.1
+      }
+    },
+    "best_probe": "probe_none",
+    "saved_heads": "training/outputs/baseline_probe",
+    "reload_check_max_prob_diff": 4.172325134277344e-07,
+    "peak_ram_mb": 2194.6,
+    "total_seconds": 899.0
+  },
+  "results": {
+    "majority": {
+      "predicts": {
+        "sentiment": "positive",
+        "emotion": "neutral"
+      },
+      "metrics": {
+        "overall": {
+          "rows": 4685,
+          "sentiment": {
+            "n": 4597,
+            "accuracy": 0.42462475527517946,
+            "macro_precision": 0.14154158509172649,
+            "macro_recall": 0.3333333333333333,
+            "macro_f1": 0.19870718175802923,
+            "macro_over_classes": [
+              "positive",
+              "neutral",
+              "negative"
+            ],
+            "classes_without_support": [],
+            "per_class": {
+              "positive": {
+                "precision": 0.42462475527517946,
+                "recall": 1.0,
+                "f1": 0.5961215452740877,
+                "support": 1952,
+                "predicted": 4597
+              },
+              "neutral": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1585,
+                "predicted": 0
+              },
+              "negative": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1060,
+                "predicted": 0
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "positive",
+                "neutral",
+                "negative"
+              ],
+              "rows_true_cols_pred": [
+                [
+                  1952,
+                  0,
+                  0
+                ],
+                [
+                  1585,
+                  0,
+                  0
+                ],
+                [
+                  1060,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          "emotion": {
+            "n": 2053,
+            "accuracy": 0.7720409157330735,
+            "macro_precision": 0.12867348595551226,
+            "macro_recall": 0.16666666666666666,
+            "macro_f1": 0.1452263148249954,
+            "macro_over_classes": [
+              "joy",
+              "sadness",
+              "anger",
+              "fear",
+              "surprise",
+              "neutral"
+            ],
+            "classes_without_support": [
+              "stress"
+            ],
+            "per_class": {
+              "joy": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 102,
+                "predicted": 0
+              },
+              "sadness": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 99,
+                "predicted": 0
+              },
+              "anger": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 124,
+                "predicted": 0
+              },
+              "fear": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 55,
+                "predicted": 0
+              },
+              "surprise": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 88,
+                "predicted": 0
+              },
+              "stress": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0,
+                "predicted": 0
+              },
+              "neutral": {
+                "precision": 0.7720409157330735,
+                "recall": 1.0,
+                "f1": 0.8713578889499725,
+                "support": 1585,
+                "predicted": 2053
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "joy",
+                "sadness",
+                "anger",
+                "fear",
+                "surprise",
+                "stress",
+                "neutral"
+              ],
+              "rows_true_cols_pred": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  102
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  99
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  124
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  55
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  88
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1585
+                ]
+              ]
+            }
+          }
+        },
+        "by_language": {
+          "khmer": {
+            "rows": 0,
+            "note": "no examples in this split"
+          },
+          "english": {
+            "rows": 4684,
+            "sentiment": {
+              "n": 4596,
+              "accuracy": 0.4247171453437772,
+              "macro_precision": 0.14157238178125905,
+              "macro_recall": 0.3333333333333333,
+              "macro_f1": 0.198737527998371,
+              "macro_over_classes": [
+                "positive",
+                "neutral",
+                "negative"
+              ],
+              "classes_without_support": [],
+              "per_class": {
+                "positive": {
+                  "precision": 0.4247171453437772,
+                  "recall": 1.0,
+                  "f1": 0.596212583995113,
+                  "support": 1952,
+                  "predicted": 4596
+                },
+                "neutral": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1584,
+                  "predicted": 0
+                },
+                "negative": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1060,
+                  "predicted": 0
+                }
+              },
+              "confusion_matrix": {
+                "labels": [
+                  "positive",
+                  "neutral",
+                  "negative"
+                ],
+                "rows_true_cols_pred": [
+                  [
+                    1952,
+                    0,
+                    0
+                  ],
+                  [
+                    1584,
+                    0,
+                    0
+                  ],
+                  [
+                    1060,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            },
+            "emotion": {
+              "n": 2052,
+              "accuracy": 0.7719298245614035,
+              "macro_precision": 0.1286549707602339,
+              "macro_recall": 0.16666666666666666,
+              "macro_f1": 0.14521452145214522,
+              "macro_over_classes": [
+                "joy",
+                "sadness",
+                "anger",
+                "fear",
+                "surprise",
+                "neutral"
+              ],
+              "classes_without_support": [
+                "stress"
+              ],
+              "per_class": {
+                "joy": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 102,
+                  "predicted": 0
+                },
+                "sadness": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 99,
+                  "predicted": 0
+                },
+                "anger": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 124,
+                  "predicted": 0
+                },
+                "fear": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 55,
+                  "predicted": 0
+                },
+                "surprise": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 88,
+                  "predicted": 0
+                },
+                "stress": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0,
+                  "predicted": 0
+                },
+                "neutral": {
+                  "precision": 0.7719298245614035,
+                  "recall": 1.0,
+                  "f1": 0.8712871287128713,
+                  "support": 1584,
+                  "predicted": 2052
+                }
+              },
+              "confusion_matrix": {
+                "labels": [
+                  "joy",
+                  "sadness",
+                  "anger",
+                  "fear",
+                  "surprise",
+                  "stress",
+                  "neutral"
+                ],
+                "rows_true_cols_pred": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    102
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    99
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    124
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    55
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    88
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1584
+                  ]
+                ]
+              }
+            }
+          },
+          "mixed": {
+            "rows": 0,
+            "note": "no examples in this split"
+          }
+        },
+        "sentiment_by_label_source": {
+          "weak_from_goemotions_emotion": {
+            "n": 4597,
+            "accuracy": 0.42462475527517946,
+            "macro_precision": 0.14154158509172649,
+            "macro_recall": 0.3333333333333333,
+            "macro_f1": 0.19870718175802923,
+            "macro_over_classes": [
+              "positive",
+              "neutral",
+              "negative"
+            ],
+            "classes_without_support": [],
+            "per_class": {
+              "positive": {
+                "precision": 0.42462475527517946,
+                "recall": 1.0,
+                "f1": 0.5961215452740877,
+                "support": 1952,
+                "predicted": 4597
+              },
+              "neutral": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1585,
+                "predicted": 0
+              },
+              "negative": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1060,
+                "predicted": 0
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "positive",
+                "neutral",
+                "negative"
+              ],
+              "rows_true_cols_pred": [
+                [
+                  1952,
+                  0,
+                  0
+                ],
+                [
+                  1585,
+                  0,
+                  0
+                ],
+                [
+                  1060,
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "untrained_heads": {
+      "metrics": {
+        "overall": {
+          "rows": 4685,
+          "sentiment": {
+            "n": 4597,
+            "accuracy": 0.34479008048727433,
+            "macro_precision": 0.11493002682909144,
+            "macro_recall": 0.3333333333333333,
+            "macro_f1": 0.1709263453035695,
+            "macro_over_classes": [
+              "positive",
+              "neutral",
+              "negative"
+            ],
+            "classes_without_support": [],
+            "per_class": {
+              "positive": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1952,
+                "predicted": 0
+              },
+              "neutral": {
+                "precision": 0.34479008048727433,
+                "recall": 1.0,
+                "f1": 0.5127790359107085,
+                "support": 1585,
+                "predicted": 4597
+              },
+              "negative": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1060,
+                "predicted": 0
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "positive",
+                "neutral",
+                "negative"
+              ],
+              "rows_true_cols_pred": [
+                [
+                  0,
+                  1952,
+                  0
+                ],
+                [
+                  0,
+                  1585,
+                  0
+                ],
+                [
+                  0,
+                  1060,
+                  0
+                ]
+              ]
+            }
+          },
+          "emotion": {
+            "n": 2053,
+            "accuracy": 0.053093034583536286,
+            "macro_precision": 0.017048422744625275,
+            "macro_recall": 0.15634843054197892,
+            "macro_f1": 0.030508987898028514,
+            "macro_over_classes": [
+              "joy",
+              "sadness",
+              "anger",
+              "fear",
+              "surprise",
+              "neutral"
+            ],
+            "classes_without_support": [
+              "stress"
+            ],
+            "per_class": {
+              "joy": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 102,
+                "predicted": 1
+              },
+              "sadness": {
+                "precision": 0.046031746031746035,
+                "recall": 0.29292929292929293,
+                "f1": 0.07956104252400549,
+                "support": 99,
+                "predicted": 630
+              },
+              "anger": {
+                "precision": 0.05625879043600562,
+                "recall": 0.6451612903225806,
+                "f1": 0.1034928848641656,
+                "support": 124,
+                "predicted": 1422
+              },
+              "fear": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 55,
+                "predicted": 0
+              },
+              "surprise": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 88,
+                "predicted": 0
+              },
+              "stress": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0,
+                "predicted": 0
+              },
+              "neutral": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1585,
+                "predicted": 0
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "joy",
+                "sadness",
+                "anger",
+                "fear",
+                "surprise",
+                "stress",
+                "neutral"
+              ],
+              "rows_true_cols_pred": [
+                [
+                  0,
+                  35,
+                  67,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  29,
+                  70,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  44,
+                  80,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  18,
+                  37,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  27,
+                  61,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  477,
+                  1107,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        },
+        "by_language": {
+          "khmer": {
+            "rows": 0,
+            "note": "no examples in this split"
+          },
+          "english": {
+            "rows": 4684,
+            "sentiment": {
+              "n": 4596,
+              "accuracy": 0.34464751958224543,
+              "macro_precision": 0.11488250652741515,
+              "macro_recall": 0.3333333333333333,
+              "macro_f1": 0.170873786407767,
+              "macro_over_classes": [
+                "positive",
+                "neutral",
+                "negative"
+              ],
+              "classes_without_support": [],
+              "per_class": {
+                "positive": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1952,
+                  "predicted": 0
+                },
+                "neutral": {
+                  "precision": 0.34464751958224543,
+                  "recall": 1.0,
+                  "f1": 0.512621359223301,
+                  "support": 1584,
+                  "predicted": 4596
+                },
+                "negative": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1060,
+                  "predicted": 0
+                }
+              },
+              "confusion_matrix": {
+                "labels": [
+                  "positive",
+                  "neutral",
+                  "negative"
+                ],
+                "rows_true_cols_pred": [
+                  [
+                    0,
+                    1952,
+                    0
+                  ],
+                  [
+                    0,
+                    1584,
+                    0
+                  ],
+                  [
+                    0,
+                    1060,
+                    0
+                  ]
+                ]
+              }
+            },
+            "emotion": {
+              "n": 2052,
+              "accuracy": 0.053118908382066274,
+              "macro_precision": 0.017060619815645876,
+              "macro_recall": 0.15634843054197892,
+              "macro_f1": 0.030527202422415873,
+              "macro_over_classes": [
+                "joy",
+                "sadness",
+                "anger",
+                "fear",
+                "surprise",
+                "neutral"
+              ],
+              "classes_without_support": [
+                "stress"
+              ],
+              "per_class": {
+                "joy": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 102,
+                  "predicted": 1
+                },
+                "sadness": {
+                  "precision": 0.046104928457869634,
+                  "recall": 0.29292929292929293,
+                  "f1": 0.07967032967032966,
+                  "support": 99,
+                  "predicted": 629
+                },
+                "anger": {
+                  "precision": 0.05625879043600562,
+                  "recall": 0.6451612903225806,
+                  "f1": 0.1034928848641656,
+                  "support": 124,
+                  "predicted": 1422
+                },
+                "fear": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 55,
+                  "predicted": 0
+                },
+                "surprise": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 88,
+                  "predicted": 0
+                },
+                "stress": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0,
+                  "predicted": 0
+                },
+                "neutral": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1584,
+                  "predicted": 0
+                }
+              },
+              "confusion_matrix": {
+                "labels": [
+                  "joy",
+                  "sadness",
+                  "anger",
+                  "fear",
+                  "surprise",
+                  "stress",
+                  "neutral"
+                ],
+                "rows_true_cols_pred": [
+                  [
+                    0,
+                    35,
+                    67,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    29,
+                    70,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    44,
+                    80,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    18,
+                    37,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    27,
+                    61,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    476,
+                    1107,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          },
+          "mixed": {
+            "rows": 0,
+            "note": "no examples in this split"
+          }
+        },
+        "sentiment_by_label_source": {
+          "weak_from_goemotions_emotion": {
+            "n": 4597,
+            "accuracy": 0.34479008048727433,
+            "macro_precision": 0.11493002682909144,
+            "macro_recall": 0.3333333333333333,
+            "macro_f1": 0.1709263453035695,
+            "macro_over_classes": [
+              "positive",
+              "neutral",
+              "negative"
+            ],
+            "classes_without_support": [],
+            "per_class": {
+              "positive": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1952,
+                "predicted": 0
+              },
+              "neutral": {
+                "precision": 0.34479008048727433,
+                "recall": 1.0,
+                "f1": 0.5127790359107085,
+                "support": 1585,
+                "predicted": 4597
+              },
+              "negative": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1060,
+                "predicted": 0
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "positive",
+                "neutral",
+                "negative"
+              ],
+              "rows_true_cols_pred": [
+                [
+                  0,
+                  1952,
+                  0
+                ],
+                [
+                  0,
+                  1585,
+                  0
+                ],
+                [
+                  0,
+                  1060,
+                  0
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "probe_none": {
+      "best_epoch": 9,
+      "best_score": 0.6169124931284882,
+      "metrics": {
+        "overall": {
+          "rows": 4685,
+          "sentiment": {
+            "n": 4597,
+            "accuracy": 0.6856645638459865,
+            "macro_precision": 0.681729212698516,
+            "macro_recall": 0.6706831341030638,
+            "macro_f1": 0.6721888811426102,
+            "macro_over_classes": [
+              "positive",
+              "neutral",
+              "negative"
+            ],
+            "classes_without_support": [],
+            "per_class": {
+              "positive": {
+                "precision": 0.8011627906976744,
+                "recall": 0.7059426229508197,
+                "f1": 0.7505446623093682,
+                "support": 1952,
+                "predicted": 1720
+              },
+              "neutral": {
+                "precision": 0.6064981949458483,
+                "recall": 0.7419558359621451,
+                "f1": 0.6674233825198638,
+                "support": 1585,
+                "predicted": 1939
+              },
+              "negative": {
+                "precision": 0.6375266524520256,
+                "recall": 0.5641509433962264,
+                "f1": 0.5985985985985987,
+                "support": 1060,
+                "predicted": 938
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "positive",
+                "neutral",
+                "negative"
+              ],
+              "rows_true_cols_pred": [
+                [
+                  1378,
+                  420,
+                  154
+                ],
+                [
+                  223,
+                  1176,
+                  186
+                ],
+                [
+                  119,
+                  343,
+                  598
+                ]
+              ]
+            }
+          },
+          "emotion": {
+            "n": 2053,
+            "accuracy": 0.8270823185582075,
+            "macro_precision": 0.7163053644333838,
+            "macro_recall": 0.48750060085830677,
+            "macro_f1": 0.561636105114366,
+            "macro_over_classes": [
+              "joy",
+              "sadness",
+              "anger",
+              "fear",
+              "surprise",
+              "neutral"
+            ],
+            "classes_without_support": [
+              "stress"
+            ],
+            "per_class": {
+              "joy": {
+                "precision": 0.8260869565217391,
+                "recall": 0.37254901960784315,
+                "f1": 0.5135135135135135,
+                "support": 102,
+                "predicted": 46
+              },
+              "sadness": {
+                "precision": 0.5795454545454546,
+                "recall": 0.5151515151515151,
+                "f1": 0.5454545454545454,
+                "support": 99,
+                "predicted": 88
+              },
+              "anger": {
+                "precision": 0.6166666666666667,
+                "recall": 0.29838709677419356,
+                "f1": 0.40217391304347827,
+                "support": 124,
+                "predicted": 60
+              },
+              "fear": {
+                "precision": 0.696969696969697,
+                "recall": 0.41818181818181815,
+                "f1": 0.5227272727272727,
+                "support": 55,
+                "predicted": 33
+              },
+              "surprise": {
+                "precision": 0.7272727272727273,
+                "recall": 0.36363636363636365,
+                "f1": 0.48484848484848486,
+                "support": 88,
+                "predicted": 44
+              },
+              "stress": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0,
+                "predicted": 0
+              },
+              "neutral": {
+                "precision": 0.8512906846240179,
+                "recall": 0.9570977917981073,
+                "f1": 0.9010989010989011,
+                "support": 1585,
+                "predicted": 1782
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "joy",
+                "sadness",
+                "anger",
+                "fear",
+                "surprise",
+                "stress",
+                "neutral"
+              ],
+              "rows_true_cols_pred": [
+                [
+                  38,
+                  0,
+                  1,
+                  0,
+                  2,
+                  0,
+                  61
+                ],
+                [
+                  0,
+                  51,
+                  2,
+                  3,
+                  0,
+                  0,
+                  43
+                ],
+                [
+                  0,
+                  4,
+                  37,
+                  1,
+                  0,
+                  0,
+                  82
+                ],
+                [
+                  0,
+                  3,
+                  1,
+                  23,
+                  0,
+                  0,
+                  28
+                ],
+                [
+                  1,
+                  2,
+                  2,
+                  0,
+                  32,
+                  0,
+                  51
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  7,
+                  28,
+                  17,
+                  6,
+                  10,
+                  0,
+                  1517
+                ]
+              ]
+            }
+          }
+        },
+        "by_language": {
+          "khmer": {
+            "rows": 0,
+            "note": "no examples in this split"
+          },
+          "english": {
+            "rows": 4684,
+            "sentiment": {
+              "n": 4596,
+              "accuracy": 0.6855961705831157,
+              "macro_precision": 0.681661530929501,
+              "macro_recall": 0.6706288318799918,
+              "macro_f1": 0.6721259289151864,
+              "macro_over_classes": [
+                "positive",
+                "neutral",
+                "negative"
+              ],
+              "classes_without_support": [],
+              "per_class": {
+                "positive": {
+                  "precision": 0.8011627906976744,
+                  "recall": 0.7059426229508197,
+                  "f1": 0.7505446623093682,
+                  "support": 1952,
+                  "predicted": 1720
+                },
+                "neutral": {
+                  "precision": 0.6062951496388029,
+                  "recall": 0.7417929292929293,
+                  "f1": 0.6672345258375922,
+                  "support": 1584,
+                  "predicted": 1938
+                },
+                "negative": {
+                  "precision": 0.6375266524520256,
+                  "recall": 0.5641509433962264,
+                  "f1": 0.5985985985985987,
+                  "support": 1060,
+                  "predicted": 938
+                }
+              },
+              "confusion_matrix": {
+                "labels": [
+                  "positive",
+                  "neutral",
+                  "negative"
+                ],
+                "rows_true_cols_pred": [
+                  [
+                    1378,
+                    420,
+                    154
+                  ],
+                  [
+                    223,
+                    1175,
+                    186
+                  ],
+                  [
+                    119,
+                    343,
+                    598
+                  ]
+                ]
+              }
+            },
+            "emotion": {
+              "n": 2052,
+              "accuracy": 0.8269980506822612,
+              "macro_precision": 0.7162914481583159,
+              "macro_recall": 0.48749608673707345,
+              "macro_f1": 0.5616263080763372,
+              "macro_over_classes": [
+                "joy",
+                "sadness",
+                "anger",
+                "fear",
+                "surprise",
+                "neutral"
+              ],
+              "classes_without_support": [
+                "stress"
+              ],
+              "per_class": {
+                "joy": {
+                  "precision": 0.8260869565217391,
+                  "recall": 0.37254901960784315,
+                  "f1": 0.5135135135135135,
+                  "support": 102,
+                  "predicted": 46
+                },
+                "sadness": {
+                  "precision": 0.5795454545454546,
+                  "recall": 0.5151515151515151,
+                  "f1": 0.5454545454545454,
+                  "support": 99,
+                  "predicted": 88
+                },
+                "anger": {
+                  "precision": 0.6166666666666667,
+                  "recall": 0.29838709677419356,
+                  "f1": 0.40217391304347827,
+                  "support": 124,
+                  "predicted": 60
+                },
+                "fear": {
+                  "precision": 0.696969696969697,
+                  "recall": 0.41818181818181815,
+                  "f1": 0.5227272727272727,
+                  "support": 55,
+                  "predicted": 33
+                },
+                "surprise": {
+                  "precision": 0.7272727272727273,
+                  "recall": 0.36363636363636365,
+                  "f1": 0.48484848484848486,
+                  "support": 88,
+                  "predicted": 44
+                },
+                "stress": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0,
+                  "predicted": 0
+                },
+                "neutral": {
+                  "precision": 0.8512071869736103,
+                  "recall": 0.9570707070707071,
+                  "f1": 0.9010401188707281,
+                  "support": 1584,
+                  "predicted": 1781
+                }
+              },
+              "confusion_matrix": {
+                "labels": [
+                  "joy",
+                  "sadness",
+                  "anger",
+                  "fear",
+                  "surprise",
+                  "stress",
+                  "neutral"
+                ],
+                "rows_true_cols_pred": [
+                  [
+                    38,
+                    0,
+                    1,
+                    0,
+                    2,
+                    0,
+                    61
+                  ],
+                  [
+                    0,
+                    51,
+                    2,
+                    3,
+                    0,
+                    0,
+                    43
+                  ],
+                  [
+                    0,
+                    4,
+                    37,
+                    1,
+                    0,
+                    0,
+                    82
+                  ],
+                  [
+                    0,
+                    3,
+                    1,
+                    23,
+                    0,
+                    0,
+                    28
+                  ],
+                  [
+                    1,
+                    2,
+                    2,
+                    0,
+                    32,
+                    0,
+                    51
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    7,
+                    28,
+                    17,
+                    6,
+                    10,
+                    0,
+                    1516
+                  ]
+                ]
+              }
+            }
+          },
+          "mixed": {
+            "rows": 0,
+            "note": "no examples in this split"
+          }
+        },
+        "sentiment_by_label_source": {
+          "weak_from_goemotions_emotion": {
+            "n": 4597,
+            "accuracy": 0.6856645638459865,
+            "macro_precision": 0.681729212698516,
+            "macro_recall": 0.6706831341030638,
+            "macro_f1": 0.6721888811426102,
+            "macro_over_classes": [
+              "positive",
+              "neutral",
+              "negative"
+            ],
+            "classes_without_support": [],
+            "per_class": {
+              "positive": {
+                "precision": 0.8011627906976744,
+                "recall": 0.7059426229508197,
+                "f1": 0.7505446623093682,
+                "support": 1952,
+                "predicted": 1720
+              },
+              "neutral": {
+                "precision": 0.6064981949458483,
+                "recall": 0.7419558359621451,
+                "f1": 0.6674233825198638,
+                "support": 1585,
+                "predicted": 1939
+              },
+              "negative": {
+                "precision": 0.6375266524520256,
+                "recall": 0.5641509433962264,
+                "f1": 0.5985985985985987,
+                "support": 1060,
+                "predicted": 938
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "positive",
+                "neutral",
+                "negative"
+              ],
+              "rows_true_cols_pred": [
+                [
+                  1378,
+                  420,
+                  154
+                ],
+                [
+                  223,
+                  1176,
+                  186
+                ],
+                [
+                  119,
+                  343,
+                  598
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.5328919402364984,
+          "train_sentiment_loss": 0.798241956140401,
+          "train_emotion_loss": 0.7346499823923811,
+          "val_sentiment_macro_f1": 0.5381712236685071,
+          "val_emotion_macro_f1": 0.3706125536889063,
+          "val_selection_score": 0.4543918886787067
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.344220447052054,
+          "train_sentiment_loss": 0.7456245859735248,
+          "train_emotion_loss": 0.5985958608751004,
+          "val_sentiment_macro_f1": 0.6636994690399226,
+          "val_emotion_macro_f1": 0.4332573404530371,
+          "val_selection_score": 0.5484784047464799
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.3034498117889561,
+          "train_sentiment_loss": 0.736670697101554,
+          "train_emotion_loss": 0.5667791154502602,
+          "val_sentiment_macro_f1": 0.6577330043146472,
+          "val_emotion_macro_f1": 0.49837360190781094,
+          "val_selection_score": 0.578053303111229
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.2899838198777351,
+          "train_sentiment_loss": 0.7343908731441042,
+          "train_emotion_loss": 0.555592949098491,
+          "val_sentiment_macro_f1": 0.6697117484224329,
+          "val_emotion_macro_f1": 0.4836218122785747,
+          "val_selection_score": 0.5766667803505038
+        },
+        {
+          "epoch": 5,
+          "train_loss": 1.277212165016363,
+          "train_sentiment_loss": 0.7323275056918733,
+          "train_emotion_loss": 0.5448846608502059,
+          "val_sentiment_macro_f1": 0.6560591829520809,
+          "val_emotion_macro_f1": 0.5618028654044567,
+          "val_selection_score": 0.6089310241782688
+        },
+        {
+          "epoch": 6,
+          "train_loss": 1.2613143118371735,
+          "train_sentiment_loss": 0.7248075818039045,
+          "train_emotion_loss": 0.5365067292767681,
+          "val_sentiment_macro_f1": 0.6675639228739386,
+          "val_emotion_macro_f1": 0.523321177532815,
+          "val_selection_score": 0.5954425502033769
+        },
+        {
+          "epoch": 7,
+          "train_loss": 1.2634842665325658,
+          "train_sentiment_loss": 0.7282065975991532,
+          "train_emotion_loss": 0.5352776677128398,
+          "val_sentiment_macro_f1": 0.6686261472790496,
+          "val_emotion_macro_f1": 0.504729793037318,
+          "val_selection_score": 0.5866779701581838
+        },
+        {
+          "epoch": 8,
+          "train_loss": 1.2600895642420538,
+          "train_sentiment_loss": 0.7261865947128563,
+          "train_emotion_loss": 0.5339029705844845,
+          "val_sentiment_macro_f1": 0.6485018143467088,
+          "val_emotion_macro_f1": 0.5323640505357304,
+          "val_selection_score": 0.5904329324412196
+        },
+        {
+          "epoch": 9,
+          "train_loss": 1.25338072540817,
+          "train_sentiment_loss": 0.7255205018731922,
+          "train_emotion_loss": 0.5278602235731208,
+          "val_sentiment_macro_f1": 0.6721888811426102,
+          "val_emotion_macro_f1": 0.561636105114366,
+          "val_selection_score": 0.6169124931284882
+        },
+        {
+          "epoch": 10,
+          "train_loss": 1.2560202840448647,
+          "train_sentiment_loss": 0.7254703925738155,
+          "train_emotion_loss": 0.5305498926534791,
+          "val_sentiment_macro_f1": 0.6343889237914092,
+          "val_emotion_macro_f1": 0.5015030760295144,
+          "val_selection_score": 0.5679459999104618
+        },
+        {
+          "epoch": 11,
+          "train_loss": 1.2471337188225964,
+          "train_sentiment_loss": 0.7246273068946376,
+          "train_emotion_loss": 0.5225064130595316,
+          "val_sentiment_macro_f1": 0.6392773724332054,
+          "val_emotion_macro_f1": 0.4953731141535596,
+          "val_selection_score": 0.5673252432933825
+        },
+        {
+          "epoch": 12,
+          "train_loss": 1.244196391248052,
+          "train_sentiment_loss": 0.7247359117957105,
+          "train_emotion_loss": 0.5194604784606259,
+          "val_sentiment_macro_f1": 0.6707681833653343,
+          "val_emotion_macro_f1": 0.5344999156304173,
+          "val_selection_score": 0.6026340494978758
+        },
+        {
+          "epoch": 13,
+          "train_loss": 1.2422334687091385,
+          "train_sentiment_loss": 0.7219200345843318,
+          "train_emotion_loss": 0.5203134349130933,
+          "val_sentiment_macro_f1": 0.6656198694109363,
+          "val_emotion_macro_f1": 0.4893468391542342,
+          "val_selection_score": 0.5774833542825852
+        },
+        {
+          "epoch": 14,
+          "train_loss": 1.2425428641127239,
+          "train_sentiment_loss": 0.724433212658651,
+          "train_emotion_loss": 0.5181096492163557,
+          "val_sentiment_macro_f1": 0.6715000431351399,
+          "val_emotion_macro_f1": 0.4878240643326183,
+          "val_selection_score": 0.5796620537338791
+        },
+        {
+          "epoch": 15,
+          "train_loss": 1.2400091146039474,
+          "train_sentiment_loss": 0.7223261012457337,
+          "train_emotion_loss": 0.5176830145660725,
+          "val_sentiment_macro_f1": 0.651122939111681,
+          "val_emotion_macro_f1": 0.5345121853781104,
+          "val_selection_score": 0.5928175622448957
+        }
+      ]
+    },
+    "probe_inverse_sqrt": {
+      "best_epoch": 10,
+      "best_score": 0.6138952292954694,
+      "metrics": {
+        "overall": {
+          "rows": 4685,
+          "sentiment": {
+            "n": 4597,
+            "accuracy": 0.666956710898412,
+            "macro_precision": 0.6585951418257872,
+            "macro_recall": 0.6457075032614178,
+            "macro_f1": 0.6461362651582343,
+            "macro_over_classes": [
+              "positive",
+              "neutral",
+              "negative"
+            ],
+            "classes_without_support": [],
+            "per_class": {
+              "positive": {
+                "precision": 0.6849199663016007,
+                "recall": 0.8329918032786885,
+                "f1": 0.7517337031900139,
+                "support": 1952,
+                "predicted": 2374
+              },
+              "neutral": {
+                "precision": 0.6710634789777411,
+                "recall": 0.5135646687697161,
+                "f1": 0.581844174410293,
+                "support": 1585,
+                "predicted": 1213
+              },
+              "negative": {
+                "precision": 0.6198019801980198,
+                "recall": 0.590566037735849,
+                "f1": 0.6048309178743961,
+                "support": 1060,
+                "predicted": 1010
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "positive",
+                "neutral",
+                "negative"
+              ],
+              "rows_true_cols_pred": [
+                [
+                  1626,
+                  194,
+                  132
+                ],
+                [
+                  519,
+                  814,
+                  252
+                ],
+                [
+                  229,
+                  205,
+                  626
+                ]
+              ]
+            }
+          },
+          "emotion": {
+            "n": 2053,
+            "accuracy": 0.8202630297126157,
+            "macro_precision": 0.640859130458081,
+            "macro_recall": 0.5485347154414669,
+            "macro_f1": 0.5816541934327043,
+            "macro_over_classes": [
+              "joy",
+              "sadness",
+              "anger",
+              "fear",
+              "surprise",
+              "neutral"
+            ],
+            "classes_without_support": [
+              "stress"
+            ],
+            "per_class": {
+              "joy": {
+                "precision": 0.6521739130434783,
+                "recall": 0.5882352941176471,
+                "f1": 0.6185567010309279,
+                "support": 102,
+                "predicted": 92
+              },
+              "sadness": {
+                "precision": 0.5977011494252874,
+                "recall": 0.5252525252525253,
+                "f1": 0.5591397849462365,
+                "support": 99,
+                "predicted": 87
+              },
+              "anger": {
+                "precision": 0.4818181818181818,
+                "recall": 0.4274193548387097,
+                "f1": 0.452991452991453,
+                "support": 124,
+                "predicted": 110
+              },
+              "fear": {
+                "precision": 0.5384615384615384,
+                "recall": 0.509090909090909,
+                "f1": 0.5233644859813084,
+                "support": 55,
+                "predicted": 52
+              },
+              "surprise": {
+                "precision": 0.7,
+                "recall": 0.3181818181818182,
+                "f1": 0.4375,
+                "support": 88,
+                "predicted": 40
+              },
+              "stress": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0,
+                "predicted": 0
+              },
+              "neutral": {
+                "precision": 0.875,
+                "recall": 0.9230283911671924,
+                "f1": 0.8983727356463003,
+                "support": 1585,
+                "predicted": 1672
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "joy",
+                "sadness",
+                "anger",
+                "fear",
+                "surprise",
+                "stress",
+                "neutral"
+              ],
+              "rows_true_cols_pred": [
+                [
+                  60,
+                  0,
+                  2,
+                  0,
+                  1,
+                  0,
+                  39
+                ],
+                [
+                  0,
+                  52,
+                  4,
+                  7,
+                  0,
+                  0,
+                  36
+                ],
+                [
+                  0,
+                  4,
+                  53,
+                  2,
+                  1,
+                  0,
+                  64
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  28,
+                  0,
+                  0,
+                  21
+                ],
+                [
+                  5,
+                  2,
+                  4,
+                  0,
+                  28,
+                  0,
+                  49
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  26,
+                  27,
+                  44,
+                  15,
+                  10,
+                  0,
+                  1463
+                ]
+              ]
+            }
+          }
+        },
+        "by_language": {
+          "khmer": {
+            "rows": 0,
+            "note": "no examples in this split"
+          },
+          "english": {
+            "rows": 4684,
+            "sentiment": {
+              "n": 4596,
+              "accuracy": 0.6668842471714534,
+              "macro_precision": 0.6585046752358471,
+              "macro_recall": 0.6456051389240378,
+              "macro_f1": 0.6460365618140308,
+              "macro_over_classes": [
+                "positive",
+                "neutral",
+                "negative"
+              ],
+              "classes_without_support": [],
+              "per_class": {
+                "positive": {
+                  "precision": 0.6849199663016007,
+                  "recall": 0.8329918032786885,
+                  "f1": 0.7517337031900139,
+                  "support": 1952,
+                  "predicted": 2374
+                },
+                "neutral": {
+                  "precision": 0.6707920792079208,
+                  "recall": 0.5132575757575758,
+                  "f1": 0.5815450643776824,
+                  "support": 1584,
+                  "predicted": 1212
+                },
+                "negative": {
+                  "precision": 0.6198019801980198,
+                  "recall": 0.590566037735849,
+                  "f1": 0.6048309178743961,
+                  "support": 1060,
+                  "predicted": 1010
+                }
+              },
+              "confusion_matrix": {
+                "labels": [
+                  "positive",
+                  "neutral",
+                  "negative"
+                ],
+                "rows_true_cols_pred": [
+                  [
+                    1626,
+                    194,
+                    132
+                  ],
+                  [
+                    519,
+                    813,
+                    252
+                  ],
+                  [
+                    229,
+                    205,
+                    626
+                  ]
+                ]
+              }
+            },
+            "emotion": {
+              "n": 2052,
+              "accuracy": 0.8201754385964912,
+              "macro_precision": 0.6408466628738001,
+              "macro_recall": 0.5485266165769013,
+              "macro_f1": 0.5816437861347674,
+              "macro_over_classes": [
+                "joy",
+                "sadness",
+                "anger",
+                "fear",
+                "surprise",
+                "neutral"
+              ],
+              "classes_without_support": [
+                "stress"
+              ],
+              "per_class": {
+                "joy": {
+                  "precision": 0.6521739130434783,
+                  "recall": 0.5882352941176471,
+                  "f1": 0.6185567010309279,
+                  "support": 102,
+                  "predicted": 92
+                },
+                "sadness": {
+                  "precision": 0.5977011494252874,
+                  "recall": 0.5252525252525253,
+                  "f1": 0.5591397849462365,
+                  "support": 99,
+                  "predicted": 87
+                },
+                "anger": {
+                  "precision": 0.4818181818181818,
+                  "recall": 0.4274193548387097,
+                  "f1": 0.452991452991453,
+                  "support": 124,
+                  "predicted": 110
+                },
+                "fear": {
+                  "precision": 0.5384615384615384,
+                  "recall": 0.509090909090909,
+                  "f1": 0.5233644859813084,
+                  "support": 55,
+                  "predicted": 52
+                },
+                "surprise": {
+                  "precision": 0.7,
+                  "recall": 0.3181818181818182,
+                  "f1": 0.4375,
+                  "support": 88,
+                  "predicted": 40
+                },
+                "stress": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 0,
+                  "predicted": 0
+                },
+                "neutral": {
+                  "precision": 0.8749251944943148,
+                  "recall": 0.922979797979798,
+                  "f1": 0.8983102918586789,
+                  "support": 1584,
+                  "predicted": 1671
+                }
+              },
+              "confusion_matrix": {
+                "labels": [
+                  "joy",
+                  "sadness",
+                  "anger",
+                  "fear",
+                  "surprise",
+                  "stress",
+                  "neutral"
+                ],
+                "rows_true_cols_pred": [
+                  [
+                    60,
+                    0,
+                    2,
+                    0,
+                    1,
+                    0,
+                    39
+                  ],
+                  [
+                    0,
+                    52,
+                    4,
+                    7,
+                    0,
+                    0,
+                    36
+                  ],
+                  [
+                    0,
+                    4,
+                    53,
+                    2,
+                    1,
+                    0,
+                    64
+                  ],
+                  [
+                    1,
+                    2,
+                    3,
+                    28,
+                    0,
+                    0,
+                    21
+                  ],
+                  [
+                    5,
+                    2,
+                    4,
+                    0,
+                    28,
+                    0,
+                    49
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    26,
+                    27,
+                    44,
+                    15,
+                    10,
+                    0,
+                    1462
+                  ]
+                ]
+              }
+            }
+          },
+          "mixed": {
+            "rows": 0,
+            "note": "no examples in this split"
+          }
+        },
+        "sentiment_by_label_source": {
+          "weak_from_goemotions_emotion": {
+            "n": 4597,
+            "accuracy": 0.666956710898412,
+            "macro_precision": 0.6585951418257872,
+            "macro_recall": 0.6457075032614178,
+            "macro_f1": 0.6461362651582343,
+            "macro_over_classes": [
+              "positive",
+              "neutral",
+              "negative"
+            ],
+            "classes_without_support": [],
+            "per_class": {
+              "positive": {
+                "precision": 0.6849199663016007,
+                "recall": 0.8329918032786885,
+                "f1": 0.7517337031900139,
+                "support": 1952,
+                "predicted": 2374
+              },
+              "neutral": {
+                "precision": 0.6710634789777411,
+                "recall": 0.5135646687697161,
+                "f1": 0.581844174410293,
+                "support": 1585,
+                "predicted": 1213
+              },
+              "negative": {
+                "precision": 0.6198019801980198,
+                "recall": 0.590566037735849,
+                "f1": 0.6048309178743961,
+                "support": 1060,
+                "predicted": 1010
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "positive",
+                "neutral",
+                "negative"
+              ],
+              "rows_true_cols_pred": [
+                [
+                  1626,
+                  194,
+                  132
+                ],
+                [
+                  519,
+                  814,
+                  252
+                ],
+                [
+                  229,
+                  205,
+                  626
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 2.045610400800412,
+          "train_sentiment_loss": 0.8139516397954661,
+          "train_emotion_loss": 1.231658765734666,
+          "val_sentiment_macro_f1": 0.5800469242268822,
+          "val_emotion_macro_f1": 0.4587416877913621,
+          "val_selection_score": 0.5193943060091222
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.740361724900711,
+          "train_sentiment_loss": 0.7598989502154926,
+          "train_emotion_loss": 0.9804627782452229,
+          "val_sentiment_macro_f1": 0.6538640250899059,
+          "val_emotion_macro_f1": 0.5246966626314015,
+          "val_selection_score": 0.5892803438606538
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.6701391805154064,
+          "train_sentiment_loss": 0.75093360168942,
+          "train_emotion_loss": 0.9192055762831262,
+          "val_sentiment_macro_f1": 0.6665086534008574,
+          "val_emotion_macro_f1": 0.5497894967100408,
+          "val_selection_score": 0.6081490750554491
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.6419582167583113,
+          "train_sentiment_loss": 0.7483259914474683,
+          "train_emotion_loss": 0.8936322256668436,
+          "val_sentiment_macro_f1": 0.6712092631437582,
+          "val_emotion_macro_f1": 0.5276662117041532,
+          "val_selection_score": 0.5994377374239557
+        },
+        {
+          "epoch": 5,
+          "train_loss": 1.625776457094902,
+          "train_sentiment_loss": 0.7462820948797688,
+          "train_emotion_loss": 0.879494362418562,
+          "val_sentiment_macro_f1": 0.6544486476263515,
+          "val_emotion_macro_f1": 0.5244522636241412,
+          "val_selection_score": 0.5894504556252463
+        },
+        {
+          "epoch": 6,
+          "train_loss": 1.5921238830675444,
+          "train_sentiment_loss": 0.7388023515915301,
+          "train_emotion_loss": 0.8533215297468694,
+          "val_sentiment_macro_f1": 0.6635609814702624,
+          "val_emotion_macro_f1": 0.523197325122578,
+          "val_selection_score": 0.5933791532964202
+        },
+        {
+          "epoch": 7,
+          "train_loss": 1.6005140259200803,
+          "train_sentiment_loss": 0.7421696312700116,
+          "train_emotion_loss": 0.8583443935820674,
+          "val_sentiment_macro_f1": 0.669879544041081,
+          "val_emotion_macro_f1": 0.5315758776089069,
+          "val_selection_score": 0.600727710824994
+        },
+        {
+          "epoch": 8,
+          "train_loss": 1.5874099674485243,
+          "train_sentiment_loss": 0.7402728959765451,
+          "train_emotion_loss": 0.8471370720314084,
+          "val_sentiment_macro_f1": 0.6658717241792893,
+          "val_emotion_macro_f1": 0.5533614465357354,
+          "val_selection_score": 0.6096165853575124
+        },
+        {
+          "epoch": 9,
+          "train_loss": 1.583033307929088,
+          "train_sentiment_loss": 0.7395448518897894,
+          "train_emotion_loss": 0.8434884519707221,
+          "val_sentiment_macro_f1": 0.6694347229889285,
+          "val_emotion_macro_f1": 0.5381074826087707,
+          "val_selection_score": 0.6037711027988496
+        },
+        {
+          "epoch": 10,
+          "train_loss": 1.5930341884951542,
+          "train_sentiment_loss": 0.7395008354870533,
+          "train_emotion_loss": 0.8535333552712466,
+          "val_sentiment_macro_f1": 0.6461362651582343,
+          "val_emotion_macro_f1": 0.5816541934327043,
+          "val_selection_score": 0.6138952292954694
+        },
+        {
+          "epoch": 11,
+          "train_loss": 1.5670202021509307,
+          "train_sentiment_loss": 0.7383238875621821,
+          "train_emotion_loss": 0.8286963148684632,
+          "val_sentiment_macro_f1": 0.6606859323131862,
+          "val_emotion_macro_f1": 0.5414088194931348,
+          "val_selection_score": 0.6010473759031605
+        },
+        {
+          "epoch": 12,
+          "train_loss": 1.5703649526976888,
+          "train_sentiment_loss": 0.7389370114526651,
+          "train_emotion_loss": 0.8314279412704523,
+          "val_sentiment_macro_f1": 0.669810722855448,
+          "val_emotion_macro_f1": 0.5307604105840847,
+          "val_selection_score": 0.6002855667197664
+        },
+        {
+          "epoch": 13,
+          "train_loss": 1.5631791178276921,
+          "train_sentiment_loss": 0.7360145124152252,
+          "train_emotion_loss": 0.8271646089216141,
+          "val_sentiment_macro_f1": 0.6673714713790534,
+          "val_emotion_macro_f1": 0.5546340102299067,
+          "val_selection_score": 0.61100274080448
+        },
+        {
+          "epoch": 14,
+          "train_loss": 1.5603473893408075,
+          "train_sentiment_loss": 0.7383816682641416,
+          "train_emotion_loss": 0.8219657206698082,
+          "val_sentiment_macro_f1": 0.670130255031664,
+          "val_emotion_macro_f1": 0.5382872142015055,
+          "val_selection_score": 0.6042087346165848
+        },
+        {
+          "epoch": 15,
+          "train_loss": 1.5579114749569942,
+          "train_sentiment_loss": 0.7363536321771023,
+          "train_emotion_loss": 0.8215578398556026,
+          "val_sentiment_macro_f1": 0.664464848194954,
+          "val_emotion_macro_f1": 0.5552575865651063,
+          "val_selection_score": 0.6098612173800302
+        }
+      ]
+    }
+  }
+}
